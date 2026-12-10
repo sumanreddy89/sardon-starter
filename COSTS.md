@@ -13,7 +13,7 @@ Measured, not estimated, including the bad numbers. These are real numbers from 
 | Commitments | Sonnet | 4 | 0 | 3 of 4 | 2 | 0 | 0 |
 | Travel watch | Sonnet | 1 | 0 | 1 of 1 | 1 | 0 | 0 |
 | Post ideas | Opus | 1 | 0 | 1 of 1 | 1 | 0 | 0 |
-| Job search | Opus | 1 | 0 | 1 of 1 | 1 | 0 | 0 |
+| A weekly research agent | Opus | 1 | 0 | 1 of 1 | 1 | 0 | 0 |
 | FPL brief | Opus | 1 | 0 | 0 of 1 | 0 | 0 | 0 |
 | Health check | Sonnet | 3 | 0 | 0 of 3 | 0 | 0 | 0 |
 | **Total** | | 27 | 0 | 22 of 27 | 39 | 1 | 20 |

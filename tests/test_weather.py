@@ -111,9 +111,9 @@ class Outlook(unittest.TestCase):
 
 class KnownPlaces(unittest.TestCase):
     def test_home_city_needs_no_lookup(self):
-        p = known_place("Tallinn")
-        self.assertEqual((p["country_code"], p["timezone"]), ("EE", "Europe/Tallinn"))
-        self.assertTrue(p["yr_url"].endswith("/2-588409"))
+        p = known_place("Berlin")  # the example owner's home city in config/owner.example.yaml
+        self.assertEqual((p["country_code"], p["timezone"]), ("DE", "Europe/Berlin"))
+        self.assertTrue(p["yr_url"].endswith("/2-2950159"))
 
     def test_case_accents_and_country_suffix(self):
         self.assertEqual(known_place("malaga")["name"], "Málaga")
