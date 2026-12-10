@@ -20,11 +20,11 @@ Not sure yet? Download `home/demo.html` and open it in a browser. It's the full 
 - Notion and Gmail connected at claude.ai → Settings → Connectors.
 - A GitHub fork of this repo, with the Claude GitHub app allowed to read it.
 - Python 3 and git on your computer (setup runs the kit's tests).
-- About 30 minutes, if nothing goes wrong. No one outside has timed it yet; the [friend test](FRIEND_TEST.md) will.
+- About 30 minutes, if nothing goes wrong. Not yet tested by anyone outside.
 
 ### Set it up
 
-1. Fork this repo and clone your fork. If you were asked to test a release, check that the commit setup reports in its first step is the commit of that release's tag (on the repo's Tags page). A fork copies `main`, not a tag.
+1. Fork this repo and clone your fork.
 2. Open Claude Code in the clone.
 3. Paste the prompt from [SETUP_PROMPT.md](starter/SETUP_PROMPT.md). It creates your hub ([HUB_SCHEMA.md](starter/HUB_SCHEMA.md), [HUB_PAGE.md](starter/HUB_PAGE.md)), writes your Config, creates the routines and test-runs them, asking before each step.
 4. Protect your fork's `main` branch: Settings > Branches > add a classic branch protection rule for `main`. Tick "Require a pull request before merging", untick "Require approvals" (you're the only reviewer), and tick "Do not allow bypassing the above settings". This stops direct pushes; see [Safety](#safety) for what it doesn't stop.
@@ -62,7 +62,7 @@ FPL brief, Subscription watch and the full build's other agents aren't in the ki
 
 - **A paid Claude plan that includes scheduled tasks (routines).** Free plans don't run scheduled agents.
 - **Agent runs count against the same usage limits as your own chats.** The full build hit its weekly limit once while being developed, and runs that hit the limit fail. The kit is designed to be much lighter.
-- **Measured run time and confirmed wins, per agent: [COSTS.md](COSTS.md)**, from one week of the full build, bad numbers included. The kit's three agents (all Sonnet) made 11 runs and used about 6 minutes in that week. There's no euro figure yet: plan usage is reported as a share of a weekly limit, and that share wasn't captured. The friend test will measure the kit on someone else's account.
+- **Measured run time and confirmed wins, per agent: [COSTS.md](COSTS.md)**, from one week of the full build, bad numbers included. The kit's three agents (all Sonnet) made 11 runs and used about 6 minutes in that week. There's no euro figure yet: plan usage is reported as a share of a weekly limit, and that share wasn't captured. It has not yet been tested by anyone outside.
 
 ## Safety
 
@@ -94,12 +94,12 @@ Details and tests: [THREAT_MODEL.md](THREAT_MODEL.md).
 
 Each run logs whether it was on time. Each win goes in the Value ledger and counts only when you mark it "Used it". The ledger also gives each win an **estimated** number of minutes from a fixed rate card (a deadline caught is 15, a prep page 20); that's a rough score, not measured time. The confirmed wins are the number to trust.
 
-Tests: `python3 -m unittest discover tests` covers the Weather script, the tidy guard (written for a future executor; no agent uses it yet), and a consistency check that agents, schema, Config and setup agree. Nothing tests a live routine or Notion end to end; the friend test is that check.
+Tests: `python3 -m unittest discover tests` covers the Weather script, the tidy guard (written for a future executor; no agent uses it yet), and a consistency check that agents, schema, Config and setup agree. Nothing tests a live routine or Notion end to end, and it hasn't yet been tested by anyone outside.
 
 ## Before you trust it
 
 - [THREAT_MODEL.md](THREAT_MODEL.md): what's enforced by code, what's only an instruction, where your data goes, and what a malicious email could and couldn't do.
-- [FRIEND_TEST.md](FRIEND_TEST.md): the pass/fail criteria for the first outside test, written before it ran.
+- [FRIEND_TEST.md](FRIEND_TEST.md): the pass/fail criteria for a first outside test, which hasn't run.
 
 ## Licence
 
