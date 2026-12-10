@@ -1,6 +1,6 @@
 # Sardon Steadfast starter
 
-> **What a personal AI team looks like when the person actually owns it.**
+> **A small system for running personal AI agents you can trust: every action gated, every result measured.**
 
 It runs for you, never instead of you. Specialized agents watch your world, draft your work and keep a shared memory. They share one hub and one set of rules, written as plain instructions you can read. They read your email and write to your hub on their own; anything else that would touch your accounts is proposed first, and a win counts only when you confirm it.
 
@@ -8,7 +8,7 @@ It's not a product or a chatbot. It's a template: fork it and you run your own t
 
 Preview. This kit is a small, tested part of a fuller system one person runs every day (the "full build"). Where the two differ, this README says so.
 
-**Status: release [`v0.4`](https://github.com/sumanreddy89/sardon-starter/releases/tag/v0.4). The first outside test hasn't happened yet; it starts on 1 Dec 2026** ([criteria, written before it runs](FRIEND_TEST.md)). The numbers so far: [what it costs](COSTS.md), measured, and the [kill log](KILL_LOG.md) of every agent retired, merged or cut back.
+Status: release [`v0.4`](https://github.com/sumanreddy89/sardon-starter/releases/tag/v0.4). No one outside has installed this kit yet. The full build has run daily for one person since November 2026; what that showed is in the [kill log](KILL_LOG.md) and the [costs page](COSTS.md). A v0.5 is in progress.
 
 ## Start here
 
