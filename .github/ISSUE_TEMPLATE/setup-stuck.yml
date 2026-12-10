@@ -1,5 +1,5 @@
 name: Setup got stuck
-description: Setup stopped, failed or did something unexpected. Every report becomes data for the friend test.
+description: Setup stopped, failed or did something unexpected.
 title: "Setup stuck at step: "
 labels: ["setup"]
 body:

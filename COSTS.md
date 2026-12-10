@@ -33,7 +33,7 @@ Measured, not estimated, including the bad numbers. These are real numbers from 
 ## What this doesn't tell you yet
 
 - **A money figure.** Agents run on a Claude plan, which reports usage as a share of a weekly limit, not in tokens or euros. That share wasn't captured for this week, so there's no honest euro figure here.
-- **What the kit costs you.** The kit runs only Commitments, Inbox tidy and Weather, all on Sonnet. The friend test (from 1 Dec 2026) will measure it on someone else's account.
+- **What the kit costs you.** The kit runs only Commitments, Inbox tidy and Weather, all on Sonnet. Not yet tested by anyone outside.
 - **How long runs really take.** Most minutes are the agents' own reports, which have read about half the real time when checked.
 
 One confirmed win in a week is the honest number. The full build's retirement rule ([kill log](KILL_LOG.md)) exists for exactly this: agents with no confirmed wins in four weeks are proposed for retirement.
