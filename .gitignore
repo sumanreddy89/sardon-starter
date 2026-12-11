@@ -1,4 +1,5 @@
 config/owner.yaml
+SETUP_NOTES.md
 .DS_Store
 __pycache__/
 

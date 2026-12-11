@@ -12,7 +12,7 @@ The agents in this kit (Commitments, Inbox tidy and Weather) are the worked exam
 
 **The evidence so far:** [what it costs](COSTS.md) (measured run time, bad numbers included) and the [kill log](KILL_LOG.md) (every agent retired, merged or cut back, and why).
 
-Status: `v0.5`, not yet tagged. This kit is a small, tested part of a fuller system one person runs every day (the "full build"). Where the two differ, this README says so. **The kit has not yet been run outside the full build**: no one has installed it from scratch.
+Status: `v0.5`, not yet tagged. This kit is a small, tested part of a fuller system one person runs every day (the "full build"). Where the two differ, this README says so. **Checked from a clean clone and read cold by an agent with no context. Not yet run end to end on a second account.**
 
 ## How the check runs
 

@@ -13,33 +13,42 @@ improvise around a failure: if a step fails, stop and tell me.
 You must not copy any data from tool results into files or commands yourself. The
 script tools/transcript_evidence.py reads this session's own transcript and takes
 every result from there. Your job is only to make the reads below, run the scripts
-and show me what they print.
+and show me what they print. The one exception is step 6, which writes the script's
+own verdicts back to Notion; step 7 checks those writes against the script's file.
 
 1. Hub. Search Notion for my page titled "Sardon Steadfast" and fetch it with
    notion-fetch (the whole page: its Config block holds my timezone and the view
-   addresses). If the Run log has no "Check" and "Check reason" columns, show me the
-   change and, only after I say yes, add them with notion-update-data-source:
-   "Check" SELECT('Verified':green, 'Not verified':red, 'Couldn''t check':yellow) and
-   "Check reason" RICH_TEXT. Change nothing else in the hub.
+   addresses; Config keys are nested, so hub.views.run_log is views: run_log: under
+   hub:). If more than one page has that title, stop and ask which. Then fetch the Run
+   log's data source (hub.tables.run_log, a collection:// address) to see its columns.
+   If either "Check" or "Check reason" is missing, show me the change and, only after I
+   say yes, add the missing one(s) with notion-update-data-source, statements:
+     ADD COLUMN "Check" SELECT('Verified':green, 'Not verified':red, 'Couldn''t check':yellow);
+     ADD COLUMN "Check reason" RICH_TEXT
+   Change nothing else in the hub.
 
 2. Routines. Load RemoteTrigger with ToolSearch and call it once with action "list".
 
 3. Reads. With notion-query-data-sources in mode "view", passing the exact view://
    strings from Config as view_url, read:
    - the Run log Feed view (hub.views.run_log), page after page with next_cursor,
-     until a page's oldest row is more than 7 days old or there are no more pages;
+     until a page's last row has a "Date" more than 7 days before today (the view is
+     sorted newest first) or there are no more pages. If I asked for a different
+     window, use that number of days here and in step 4;
    - the Proposed actions All view (hub.views.proposed_actions_all), every page;
-   - the Weather view (hub.views.weather), every page, only if Config has one.
+   - the Weather Feed view (hub.views.weather), every page, only if Config has one.
    Don't filter or summarise the results; just make the reads.
 
 4. Evidence and verdicts. Run, from this folder:
      python3 tools/transcript_evidence.py .sardon-check
      python3 tools/verify_done.py .sardon-check --days 7
      python3 tools/verify_done.py .sardon-check --days 7 --json > .sardon-check/verdicts.json
-   If transcript_evidence.py says it can't find the transcript, run it again with
-   --transcript and the path of this session's .jsonl under ~/.claude/projects/.
-   Show me the table as printed, then the manifest's "left_out" list if it isn't
-   empty, in plain English. Say what each verdict rests on: "independent" means a
+   If transcript_evidence.py says it can't find the transcript, stop and ask me for
+   the path of this session's .jsonl (in ~/.claude/projects/, in the folder named after
+   this folder's path); then run it again with --transcript and that path.
+   Show me the table as printed, then the "left_out" list from
+   .sardon-check/manifest.json (the script also prints it) if it isn't empty, in plain
+   English. Say what each verdict rests on: "independent" means a
    check used my own marks or a platform fact; "own rows" means agents' rows only;
    "presence only" means the agent has no content checks (Commitments).
 
@@ -48,15 +57,18 @@ and show me what they print.
 
 6. If I say yes: for each entry in .sardon-check/verdicts.json that has a "url",
    call notion-update-page on that page with command "update_properties" and exactly
-   two properties: "Check" = its "verdict", "Check reason" = its "check_reason". Never
-   set any other property, and never touch a row that isn't in the file.
+   two properties: "Check" = its "verdict", "Check reason" = its "check_reason". The
+   verdicts are always exactly one of the three Check options. Never set any other
+   property, and never touch a row that isn't in the file.
 
 7. Check your own writes. Read the Run log Feed view again, the same way as in step 3.
    Then run:
      python3 tools/transcript_evidence.py .sardon-check --after
      python3 tools/verify_done.py .sardon-check --self-check .sardon-check/verdicts.json
-   Show me its verdict. "Verified" means only Check and Check reason changed, exactly
-   as the script said. Anything else: tell me which rows, and change nothing more.
+   Show me the self-check result. "Verified" here means only Check and Check reason
+   changed, exactly as the script said. A row that's new since step 3 (an agent ran in
+   between) is shown as unsure, not as a failure. Anything else: tell me which rows,
+   and change nothing more.
 ```
 
 ## What it can and can't tell you

@@ -30,7 +30,7 @@ missing, don't improvise: add a Run log row ({run log data source}) with Agent "
 Result "Failed" and the reason, send a push saying so, and stop.
 ```
 
-`{OWNER}/{REPO}` is your fork. Keep your fork public (it holds no personal values).
+`{OWNER}/{REPO}` is your fork. Keep your fork public (it holds no personal values). Weather's instructions are pinned the same way, but it runs `tools/weather.py` from the attached fork's default branch, so a change you merge there reaches its next run.
 
 ## Agents
 
