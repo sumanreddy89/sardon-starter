@@ -103,8 +103,10 @@ CREATE TABLE (
 Forecast and what to wear, one row per place and day, written by the Weather agent from MET Norway (yr.no).
 
 ```sql
-CREATE TABLE ("Day" TITLE, "Place" RICH_TEXT, "Date" DATE, "Kind" SELECT('Today':blue, 'Tomorrow':gray, 'Trip':orange), "Summary" RICH_TEXT, "Outfit" RICH_TEXT, "Flags" MULTI_SELECT('Ice risk':red, 'Heavy rain':blue, 'Heavy snow':purple, 'Storm':red, 'Windy':yellow, 'Snow':gray), "Low" NUMBER, "High" NUMBER, "Feels" NUMBER, "Rain chance" NUMBER, "Rain mm" NUMBER, "Rain from" RICH_TEXT, "Gust" NUMBER, "Sun" RICH_TEXT, "Periods" RICH_TEXT, "Yr" URL, "Updated" DATE)
+CREATE TABLE ("Day" TITLE, "Place" RICH_TEXT, "Date" DATE, "Kind" SELECT('Today':blue, 'Tomorrow':gray, 'Trip':orange), "Summary" RICH_TEXT, "Outfit" RICH_TEXT, "Flags" MULTI_SELECT('Ice risk':red, 'Heavy rain':blue, 'Heavy snow':purple, 'Storm':red, 'Windy':yellow, 'Snow':gray), "Low" NUMBER, "High" NUMBER, "Feels" NUMBER, "Rain chance" NUMBER, "Rain mm" NUMBER, "Rain from" RICH_TEXT, "Gust" NUMBER, "Sun" RICH_TEXT, "Periods" RICH_TEXT, "Hours" RICH_TEXT, "Yr" URL, "Updated" DATE)
 ```
+
+Hours holds one day's hourly numbers as a compact line, for a page that draws an hour-by-hour chart (added 11 Dec 2026). A hub made earlier can add it as a Text column, or do without it.
 
 Create it only if you chose Weather. The other tables already list Weather as an option, so nothing else changes.
 

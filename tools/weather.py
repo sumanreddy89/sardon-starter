@@ -278,6 +278,23 @@ def outfit_for(feels_min, rain_mm, rain_prob, gust, snowy, icy, uv):
     return items
 
 
+HOURS_LIMIT = 2000  # Notion's limit for one text property
+
+
+def hours_text(points):
+    """One day's hourly points as a compact line for the Weather table's Hours column, for Home's chart.
+
+    "v1;" then one entry per hour, separated by ";":
+    hour|temp|feels|mm|rain chance %|wind m/s|gust m/s|MET symbol code.
+    An empty rain chance means MET gives none there (outside the Nordic area)."""
+    def n(x, d=1):
+        return "" if x is None else (f"{x:.{d}f}".rstrip("0").rstrip(".") if d else str(round(x)))
+    parts = [f"{p['local'][11:13]}|{n(p['temp'])}|{n(p['feels'])}|{n(p['rain'])}|{n(p['rain_prob'], 0)}|"
+             f"{n(p['wind'])}|{n(p['gust'])}|{p['symbol']}" for p in points]
+    out = "v1;" + ";".join(parts)
+    return out if len(out) <= HOURS_LIMIT else ""
+
+
 def by_day(points):
     days = {}
     for p in points:
@@ -310,7 +327,8 @@ def main(argv=None):
             days.append({"date": d.isoformat(), "available": False,
                          "summary": "Detailed forecast doesn't cover the daytime yet; check again closer to the day"})
             continue
-        s.update({"date": d.isoformat(), "available": True, "sunrise": sunrise, "sunset": sunset})
+        s.update({"date": d.isoformat(), "available": True, "sunrise": sunrise, "sunset": sunset,
+                  "hours": hours_text(pts) if pts else ""})
         days.append(s)
     rows = [notion_row(place, d, i, a.kind, updated) for i, d in enumerate(days)]
     print(json.dumps({"place": place, "forecast_updated": updated, "source": "MET Norway (yr.no)",
@@ -331,6 +349,7 @@ def notion_row(place, d, i, kind, updated):
             "Low": d["low"], "High": d["high"], "Feels": d["feels_min"],
             "Rain chance": d["rain_chance"], "Rain mm": d["rain_mm"], "Rain from": d["rain_from"],
             "Gust": d["gust_max"], "Sun": f"{d['sunrise']}–{d['sunset']}" if d.get("sunrise") else "",
+            "Hours": d.get("hours", ""),
             "Periods": "; ".join(f"{p['name']} {p['temp']}° (feels {p['feels']}°)" + (f", rain {p['rain_prob']}%" if p['rain_prob'] is not None else (f", {p['rain']} mm" if p['rain'] else ", dry")) for p in d["periods"]),
         })
     return props
