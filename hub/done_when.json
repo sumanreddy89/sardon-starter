@@ -1,0 +1,70 @@
+{
+  "about": "What 'done' means for each kit agent, checked by tools/verify_done.py from your hub and the routine list, never by the agent itself. You run the check by hand with starter/CHECK_PROMPT.md. Timing is not checked here (that is 'On time'), and nothing an agent says about itself counts as evidence, except where a check compares the agent's own Summary with the hub. This list changes only by a pull request with a METHOD_CHANGES.md row naming its new hash; agents never write their own checks.",
+  "verdicts": {
+    "Verified": "every check that applies passed",
+    "Not verified": "a check that applies failed; the reason names it",
+    "Couldn't check": "an evidence read was missing or incomplete, or the evidence was rewritten after the run; no check failed",
+    "basis": "A Verified run's Check reason says 'independent' when at least one check that applied used owner or platform evidence (not counting presence-only checks), 'own rows' when the checks used only rows agents wrote, and 'presence only' when the agent has no content checks. Verified never means independently confirmed against the outside world (Gmail, the live forecast, what was sent): the check has no access to those, on purpose."
+  },
+  "sources": {
+    "own": "rows the agent itself (or another agent) wrote: the check catches an agent contradicting itself or the hub, not a wrong claim told consistently",
+    "owner": "rows or marks you set, such as Approved, Declined and Done",
+    "platform": "facts no agent writes: whether a routine fired and its on/off state (RemoteTrigger list), tool results kept whole in the session transcript"
+  },
+  "shared": [
+    {
+      "id": "run_log_row",
+      "check": "A routine that fired has a Run log row for that day by the time of the check.",
+      "evidence": "routine schedule and on/off state (RemoteTrigger list) + Run log Feed view",
+      "source": "platform",
+      "source_note": "the routine fired; proves only that a row exists",
+      "presence_only": true
+    }
+  ],
+  "agents": {
+    "Weather": {
+      "routine": "Weather",
+      "run_log_agent": "Weather",
+      "checks": [
+        {
+          "id": "weather_rows",
+          "check": "The Weather table has a row for today and for tomorrow written by this run (forecast issued on the run's day).",
+          "evidence": "Weather Feed view",
+          "source": "own"
+        },
+        {
+          "id": "weather_summary_numbers",
+          "check": "Every temperature in the Run log Summary is a Low, High or Feels value in the rows this run wrote.",
+          "evidence": "Run log + Weather Feed views",
+          "source": "own"
+        }
+      ]
+    },
+    "Inbox tidy": {
+      "routine": "Inbox tidy",
+      "run_log_agent": "Inbox tidy",
+      "checks": [
+        {
+          "id": "inbox_waiting_count",
+          "check": "The 'N still waiting' in the Summary equals the Inbox tidy rows proposed before the run that were neither declined, expired nor done by the run's day.",
+          "evidence": "Run log + Proposed actions (All) views",
+          "source": "owner",
+          "source_note": "statuses you set (Approved, Declined, Done) on rows the agent proposed"
+        },
+        {
+          "id": "inbox_no_stale_approved",
+          "check": "No Approved Inbox tidy row proposed 7 or more days before the run is still without a Done on date.",
+          "evidence": "Proposed actions (All) view",
+          "source": "owner",
+          "source_note": "Approved is your mark"
+        }
+      ]
+    },
+    "Commitments": {
+      "routine": "Commitments",
+      "run_log_agent": "Commitments",
+      "checks": [],
+      "known_gap": "Only presence: it ran and logged a row. A promise it misreads, or wrongly leaves open or closes, is not caught."
+    }
+  }
+}
