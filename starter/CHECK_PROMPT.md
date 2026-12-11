@@ -75,5 +75,6 @@ own verdicts back to Notion; step 7 checks those writes against the script's fil
 
 - **Verified** means every check on the list passed. It does not mean the agent was right about the outside world: the check never reads your email or the live forecast. See "What Verified does not mean" in the [README](../README.md).
 - **Couldn't check** means a read was missing or incomplete. It is never a pass. Run the prompt again; if it repeats, the reason says which read.
+- **Weather** can be checked only for its newest run. Each run updates the next day's Weather row in place, so the row an earlier run wrote is gone; those runs show **Couldn't check**, "rewritten after this run".
 - **Commitments** is checked only for having run and logged a row. That gap is known and listed in `hub/done_when.json`.
 - The routine list gives each routine's on/off state **today**. A routine you switched off during the week isn't expected to have fired at all, so a missed run before you switched it off isn't flagged.

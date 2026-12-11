@@ -19,9 +19,9 @@ you create, and never change anything in my Gmail during setup.
    Never delete anything to start over unless I ask.
 
 1. Check prerequisites. Confirm the Notion and Gmail connectors work (a harmless read
-   each). Confirm this folder is a git checkout of my fork: `git remote get-url origin`
-   should be my own GitHub account's copy, not sumanreddy89/sardon-starter. Tell me its
-   GitHub URL, and note the current commit (git rev-parse HEAD): the routines will be pinned to it.
+   each). Confirm this folder is a git checkout of my fork:
+   `gh repo view --json isFork,parent` should show isFork true, with sardon-starter as
+   the parent. Tell me its GitHub URL, and note the current commit (git rev-parse HEAD): the routines will be pinned to it.
    Run `python3 -m unittest discover tests` and stop if anything fails.
 
 2. Ask me, in one message: my first name (agents write it in the hub, e.g. "Updated by"),
