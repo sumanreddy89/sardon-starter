@@ -19,7 +19,7 @@ Commitments and Inbox tidy have no repo attached. A routine with a repo attached
 Each routine's prompt is this bootstrap, filled in once at setup. `{REF}` is the commit of your fork at setup time, so the instructions an agent follows can't change unless you change the routine.
 
 ```
-You are the {AGENT NAME} agent of Sardon Steadfast. Download your instructions read-only:
+You are the {AGENT NAME} agent of Sardon. Download your instructions read-only:
   curl -fsSL https://raw.githubusercontent.com/{OWNER}/{REPO}/{REF}/agents/{file}.md -o /tmp/agent.md
   curl -fsSL https://raw.githubusercontent.com/{OWNER}/{REPO}/{REF}/hub/RULES.md -o /tmp/rules.md
 Read both files (ignore the YAML front matter). Then fetch the Notion hub page {hub page id}
@@ -30,7 +30,7 @@ missing, don't improvise: add a Run log row ({run log data source}) with Agent "
 Result "Failed" and the reason, send a push saying so, and stop.
 ```
 
-`{OWNER}/{REPO}` is your fork. Keep your fork public (it holds no personal values).
+`{OWNER}/{REPO}` is your fork. Keep your fork public (it holds no personal values). Weather's instructions are pinned the same way, but it runs `tools/weather.py` from the attached fork's default branch, so a change you merge there reaches its next run.
 
 ## Agents
 

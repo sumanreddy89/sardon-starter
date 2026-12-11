@@ -1,3 +1,7 @@
 config/owner.yaml
+SETUP_NOTES.md
 .DS_Store
 __pycache__/
+
+# Evidence and verdicts from a check run (starter/CHECK_PROMPT.md); never committed
+.sardon-check/

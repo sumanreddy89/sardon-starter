@@ -256,7 +256,9 @@ class Schedules(unittest.TestCase):
             cron = front(p)[0]["schedule"].split()[-5:]
             minute, hours = cron[0], cron[1].split(",")
             times = ["%02d:%02d" % (int(h), int(minute)) for h in hours]
-            row = next(l for l in README.splitlines() if l.startswith("| **%s**" % name))
+            # The agents table: the row whose second column gives a time (the check table has rows too).
+            row = next(l for l in README.splitlines() if l.startswith("| **%s**" % name)
+                       and re.search(r"\b\d\d:\d\d\b", l.split("|")[2]))
             for t in times:
                 self.assertIn(t, row, (name, t))
             self.assertEqual(len(times), len(re.findall(r"\b\d\d:\d\d\b", row.split("|")[2])), name)

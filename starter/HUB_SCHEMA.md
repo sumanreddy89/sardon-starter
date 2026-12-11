@@ -17,7 +17,9 @@ CREATE TABLE (
   "Published at" DATE COMMENT 'Real time the report or push went out, owner timezone',
   "On time" CHECKBOX COMMENT 'Ticked if it went out by the agent''s target time',
   "Minutes late" NUMBER COMMENT '0 if on time',
-  "Useful?" SELECT('Yes':green, 'Partly':yellow, 'No':red) COMMENT 'Owner''s rating; agents never fill this'
+  "Useful?" SELECT('Yes':green, 'Partly':yellow, 'No':red) COMMENT 'Owner''s rating; agents never fill this',
+  "Check" SELECT('Verified':green, 'Not verified':red, 'Couldn''t check':yellow) COMMENT 'Written only by the check (starter/CHECK_PROMPT.md), after your yes; agents never fill this',
+  "Check reason" RICH_TEXT COMMENT 'What a Verified rests on, or why not'
 )
 ```
 

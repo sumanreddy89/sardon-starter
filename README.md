@@ -1,18 +1,53 @@
 # Sardon Steadfast starter
 
-> **A small system for running personal AI agents you can trust: every action gated, every result measured.**
+> **An agent saying "done" is a claim. This kit treats it as one.**
 
-It runs for you, never instead of you. Specialized agents watch your world, draft your work and keep a shared memory. They share one hub and one set of rules, written as plain instructions you can read. They read your email and write to your hub on their own; anything else that would touch your accounts is proposed first, and a win counts only when you confirm it.
+Most agent setups take the agent's word for it: the run says "done", the log says "done", and that's the record. Here an agent's report is only its claim. Three things stand between the claim and what counts:
 
-It's not a product or a chatbot. It's a template: fork it and you run your own team, for yourself. Where funded agents go deep on one domain for many users, this goes deep on one person's life: your conventions, your history, and a kill list of what didn't work.
+1. **A short list of facts, checked by something that didn't do the work.** Each agent has a few checks written down in advance ([`hub/done_when.json`](hub/done_when.json)): "the forecast rows for today and tomorrow exist and were written by this run", "the count of things still waiting matches the table". A script that took no part in the run checks them and writes **Check**: Verified, Not verified or Couldn't check, with the reason. The agent's own Result stays beside it, so you can see where they disagree.
+2. **Each check says what it rests on.** "Verified · independent" means at least one check used something the agent didn't write: your own approvals and marks, or a platform fact such as whether the routine fired. "Verified · own rows" means the agent's rows agree with each other and with the hub, and nothing more. The second is weaker, and the page says so.
+3. **A win counts only when you confirm it.** Agents log what they think helped; it counts when you mark it "Used it", and not before.
 
-Preview. This kit is a small, tested part of a fuller system one person runs every day (the "full build"). Where the two differ, this README says so.
+The agents in this kit (Commitments, Inbox tidy and Weather) are the worked example, not the product. What's meant to carry over is the pattern: claim, independent check, owner's confirmation, and a public record of what didn't work.
 
-Status: release [`v0.4`](https://github.com/sumanreddy89/sardon-starter/releases/tag/v0.4). No one outside has installed this kit yet. The full build has run daily for one person since November 2026; what that showed is in the [kill log](KILL_LOG.md) and the [costs page](COSTS.md). A v0.5 is in progress.
+**The evidence so far:** [what it costs](COSTS.md) (measured run time, bad numbers included) and the [kill log](KILL_LOG.md) (every agent retired, merged or cut back, and why).
+
+Status: `v0.5`, not yet tagged. This kit is a small, tested part of a fuller system one person runs every day (the "full build"). Where the two differ, this README says so. **Checked from a clean clone and read cold by an agent with no context. Not yet run end to end on a second account.**
+
+## How the check runs
+
+- **In the full build** it runs unattended every morning at 09:05, as part of a daily health check, at a pinned commit of the script. It writes only the Check and Check reason columns, then checks its own writes.
+- **In this kit you run it by hand.** Open Claude Code in your fork and paste [CHECK_PROMPT.md](starter/CHECK_PROMPT.md). Claude reads your hub, runs [`tools/verify_done.py`](tools/verify_done.py) and shows you the verdicts. It writes Check and Check reason only after you say yes, and then checks that it changed nothing else. No scheduled agent grades itself, and the kit adds no fourth routine.
+- **The evidence is never copied by the model.** Claude makes the reads; [`tools/transcript_evidence.py`](tools/transcript_evidence.py) takes the results from the session's own transcript, where Claude Code keeps every tool result whole. A read that's missing or incomplete makes its checks "Couldn't check", never a guess.
+- **The list is fixed.** Agents never write their own checks. `hub/done_when.json` changes only by a pull request, and a test fails if it changes without a [method change](METHOD_CHANGES.md) entry saying why.
+
+What each agent is checked on:
+
+| Agent | Checks | Rests on |
+|---|---|---|
+| **Weather** | A row for today and tomorrow, written by this run; every temperature in its log line appears in those rows | Own rows only |
+| **Inbox tidy** | "N still waiting" matches its proposals that are still open (not declined, expired or done); no proposal you approved a week or more ago is still undone | Independent (your approvals) |
+| **Commitments** | Only that it ran and logged a row. No content check yet: a promise it wrongly leaves open is not caught (see below) | Presence only |
+
+## What Verified does not mean
+
+Verified does not mean independently confirmed against the outside world. The check reads your hub and the platform; it never reads your email, the live forecast, or what was sent. So these all pass:
+
+- a wrong forecast, copied faithfully into the hub;
+- a promise the agent misread, recorded consistently;
+- an email that was wrong or never needed.
+
+That's a choice, not an oversight: the check runs with as little access as possible, and giving it Gmail or the web would make it one more agent to trust.
+
+Only the newest Weather run can be checked. Each run updates the next day's Weather row in place, so earlier runs show **Couldn't check** ("rewritten after this run"). That's expected, and it never turns into Not verified.
+
+To keep the gap visible, the full build keeps a miss log: every failure found by the owner or by Claude, and whether the check caught it. **In the 28 days to 11 Dec 2026, 6 failures were found and the check caught 3.** Of the 3 it missed, one was outside the hub (a page whose picture contradicted the forecast), one was an agent with no checks (Commitments), and one was caught only when old runs were replayed, because the evidence it needed was added later that day. The miss rate is reported in the full build's weekly review.
+
+The check has also failed itself. On its first scheduled morning it crashed on a formatting quirk in Notion's replies and graded nothing; it was fixed the same day, and one broken check now gives "Couldn't check" for that check only instead of stopping the run.
 
 ## Start here
 
-Not sure yet? Download `home/demo.html` and open it in a browser. It's the full build's Home page with an invented person's week: approvals, promises, wins to confirm, agent health. Every button works except Ask the hub, which needs the full build, and nothing is saved. **The kit doesn't install a Home page:** you use your Notion hub directly.
+Not sure yet? Download `home/demo.html` and open it in a browser. It's the full build's Home page with an invented person's week: approvals, promises, wins to confirm, and each agent's own result beside its Check. Every button works except Ask the hub, which needs the full build, and nothing is saved. **The kit doesn't install a Home page:** you use your Notion hub directly.
 
 ### What you need
 
@@ -40,6 +75,8 @@ Not sure yet? Download `home/demo.html` and open it in a browser. It's the full 
 | Part | In this kit | In the full build |
 |---|---|---|
 | Agents propose changes outside the hub; you approve | Yes | Yes |
+| Check: a fixed list of facts per agent, checked by a script that didn't do the work | Yes, run by hand ([CHECK_PROMPT.md](starter/CHECK_PROMPT.md)) | Yes, unattended every morning |
+| Miss log: failures the check passed or couldn't see | No | Yes |
 | Home page (approve, mark wins, ask the hub) | No; use Notion directly. [Demo](home/demo.html) | Yes |
 | A win counts only when you mark it "Used it" | Yes | Yes |
 | Weekly review: supervision time subtracted, net time per agent | Not yet | Yes |
@@ -56,7 +93,7 @@ All three are scheduled: they run while you're away and leave proposals and repo
 | **Inbox tidy** | Sundays 11:00 | Proposes clearing unread newsletters and promotions out of your inbox, in plain English, with the Gmail search to do it yourself | Nothing in Gmail: every Gmail tool that changes mail is removed from its routine. Nothing in the kit carries out a tidy-up for you yet |
 | **Weather** (optional) | 06:30 daily | Today's and tomorrow's forecast where you are, plus trip destinations, with what to wear. Numbers straight from MET Norway (yr.no); clothing from fixed, tested rules | Nothing outside the hub. Its routine has your fork attached; see [Safety](#safety) |
 
-FPL brief, Subscription watch and the full build's other agents aren't in the kit.
+The full build's other agents aren't in the kit.
 
 ## What it costs
 
@@ -94,7 +131,7 @@ Details and tests: [THREAT_MODEL.md](THREAT_MODEL.md).
 
 Each run logs whether it was on time. Each win goes in the Value ledger and counts only when you mark it "Used it". The ledger also gives each win an **estimated** number of minutes from a fixed rate card (a deadline caught is 15, a prep page 20); that's a rough score, not measured time. The confirmed wins are the number to trust.
 
-Tests: `python3 -m unittest discover tests` covers the Weather script, the tidy guard (written for a future executor; no agent uses it yet), and a consistency check that agents, schema, Config and setup agree. Nothing tests a live routine or Notion end to end, and it hasn't yet been tested by anyone outside.
+Tests: `python3 -m unittest discover tests` covers the Weather script, the check and its evidence reader (with invented hub data, including Notion's escaped text), the rule that the check list can't change silently, the tidy guard (written for a future executor; no agent uses it yet), and a consistency check that agents, schema, Config and setup agree. Tests with invented data are not the real path: the full build's check passed its tests and still failed live, twice, in its first week. Until the kit has been run end to end from a fresh setup, the status line at the top says so.
 
 ## Before you trust it
 
