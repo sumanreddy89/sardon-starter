@@ -16,7 +16,8 @@ every result from there. Your job is only to make the reads below, run the scrip
 and show me what they print. The one exception is step 6, which writes the script's
 own verdicts back to Notion; step 7 checks those writes against the script's file.
 
-1. Hub. Search Notion for my page titled "Sardon Steadfast" and fetch it with
+1. Hub. Search Notion for my page titled "Sardon" (or "Sardon Steadfast" if
+   it was set up before v0.5) and fetch it with
    notion-fetch (the whole page: its Config block holds my timezone and the view
    addresses; Config keys are nested, so hub.views.run_log is views: run_log: under
    hub:). If more than one page has that title, stop and ask which. Then fetch the Run

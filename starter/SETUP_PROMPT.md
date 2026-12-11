@@ -3,12 +3,13 @@
 Paste everything inside the block below into Claude Code, started in your fork of this repo, with the **Notion** and **Gmail** connectors connected in claude.ai. It builds your hub, writes your Config, creates the starter agents and checks they work. It asks before every step that changes something. If it stops partway, paste it again: it picks up where it left off.
 
 ```text
-Set up the Sardon Steadfast starter for me from this repo. Work step by step, tell me
+Set up the Sardon starter for me from this repo. Work step by step, tell me
 what each step will do before doing it, and ask before anything that writes to Notion,
 creates a scheduled routine or runs one. Never touch Notion pages outside the hub page
 you create, and never change anything in my Gmail during setup.
 
-0. Resume, don't duplicate. Search Notion for a page titled "Sardon Steadfast" and list
+0. Resume, don't duplicate. Search Notion for a page titled "Sardon" (or "Sardon
+   Steadfast", the name before v0.5) and list
    my routines (load the RemoteTrigger tool with ToolSearch, then action "list") for ones
    named Commitments, Inbox tidy or Weather. If you find more than one hub page, stop and
    ask which. If any exist, show me what's there and continue from the first missing
@@ -31,7 +32,7 @@ you create, and never change anything in my Gmail during setup.
    or domains, comma-separated (Inbox tidy will leave them alone); and whether I want
    the optional Weather agent.
 
-3. Create a private Notion page titled "Sardon Steadfast" at the top level of my
+3. Create a private Notion page titled "Sardon" at the top level of my
    workspace (no parent page), with the content of starter/HUB_PAGE.md below its "---"
    line, filling in my answers, kit.fork (my fork as owner/repo) and kit.ref (the commit
    from step 1). Leave the "…" table and view addresses, the view list in "Reading
@@ -84,8 +85,11 @@ you create, and never change anything in my Gmail during setup.
 
 6. Test, with my go-ahead for each run. These test runs happen outside the agents'
    scheduled times, so their Run log rows will say they were late; tell me that's expected.
-   Run each with RemoteTrigger action "run", then check list_runs every minute until
-   the run has finished (give up after 20 minutes and tell me).
+   Run each with RemoteTrigger action "run" while it is still switched off. If the run
+   is refused because the routine is off, switch it on (RemoteTrigger update with
+   enabled true), run it, and switch it off again afterwards unless the run is clean.
+   Then check list_runs every minute until the run has finished (give up after 20
+   minutes and tell me).
    - Run Inbox tidy once now. Check its Run log row and tell me what it proposed.
      Confirm nothing changed in Gmail: its run log (get_run_log) shows no Gmail tool
      that changes mail, and none was allowed by the deny list.
@@ -93,9 +97,8 @@ you create, and never change anything in my Gmail during setup.
    - Weather (if chosen): run it once and check the Weather table has rows for today
      and tomorrow in my timezone.
    For each run, fetch the run log with RemoteTrigger get_run_log and report any
-   errors or permission prompts in plain English. When a run is clean, switch that
-   routine on (RemoteTrigger update with enabled true); if it isn't, leave it off and
-   tell me why.
+   errors or permission prompts in plain English. When a run is clean, make sure that
+   routine is switched on; if it isn't clean, make sure it is off, and tell me why.
 
 7. Finish with a short summary: what was created (with links), when each agent next
    runs (from each routine's next_run_at), how to approve a proposal (set Status to

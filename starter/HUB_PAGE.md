@@ -1,6 +1,6 @@
 # Hub page template
 
-The setup prompt creates a private Notion page called **Sardon Steadfast** with this content, replacing every `{{…}}`. Agents fetch this page at the start of every run: the Rules section is their contract, and the Config section fills the `{{placeholders}}` in their instruction files.
+The setup prompt creates a private Notion page called **Sardon** (hubs set up before v0.5 are called Sardon Steadfast) with this content, replacing every `{{…}}`. Agents fetch this page at the start of every run: the Rules section is their contract, and the Config section fills the `{{placeholders}}` in their instruction files.
 
 ---
 
