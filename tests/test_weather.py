@@ -158,5 +158,32 @@ class Blocked(unittest.TestCase):
                 weather._get("https://api.met.no/x")
 
 
+
+class Hours(unittest.TestCase):
+    def test_compact_line_round_trips(self):
+        pts = hours(-1.4, feels=-5.4, rain=0.3, prob=71.6, symbol="lightsnow", start=7, end=8)
+        line = weather.hours_text(pts)
+        self.assertTrue(line.startswith("v1;"))
+        first = line[3:].split(";")[0].split("|")
+        self.assertEqual(first, ["07", "-1.4", "-5.4", "0.3", "72", first[5], first[6], "lightsnow"])
+
+    def test_missing_rain_chance_is_empty(self):
+        pts = hours(10, prob=None, start=12, end=13)
+        self.assertEqual(weather.hours_text(pts)[3:].split("|")[4], "")
+
+    def test_a_full_day_fits_one_notion_text_property(self):
+        pts = hours(-12.5, feels=-21.5, rain=12.5, prob=100, gust=25.5, symbol="heavysleetshowersandthunder_polartwilight", start=0, end=24)
+        self.assertLessEqual(len(weather.hours_text(pts)), weather.HOURS_LIMIT)
+
+    def test_row_carries_hours_only_when_given(self):
+        place = {"name": "Testville", "yr_url": "https://www.yr.no/x"}
+        pts = hours(5, start=7, end=23, day="2026-11-17")
+        d = weather.summarise_day(pts)
+        d.update({"date": "2026-11-17", "available": True, "sunrise": "", "sunset": "", "hours": weather.hours_text(pts)})
+        self.assertTrue(weather.notion_row(place, d, 0, "home", "2026-11-17T05:00:00Z")["Hours"].startswith("v1;"))
+        d.pop("hours")
+        self.assertEqual(weather.notion_row(place, d, 0, "home", "2026-11-17T05:00:00Z")["Hours"], "")
+
+
 if __name__ == "__main__":
     unittest.main()
