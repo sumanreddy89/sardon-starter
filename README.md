@@ -14,6 +14,22 @@ The agents in this kit (Commitments, Inbox tidy and Weather) are the worked exam
 
 Status: [`v0.5`](../../releases/tag/v0.5), released 11 Dec 2026. This kit is a small, tested part of a fuller system one person runs every day (the "full build"). Where the two differ, this README says so. **Checked from a clean clone and read cold by an agent with no context. Not yet run end to end on a second account.**
 
+## How it runs and what it can see
+
+- **It runs on your Claude plan.** The agents are scheduled tasks (routines) in Claude's cloud. You need a paid plan that includes them, and their runs count against the same usage limits as your own chats ([What it costs](#what-it-costs)). There's no API key and nothing to host: no server and no database. You do need a GitHub fork of this repo, plus Python 3 and git on your computer for setup and for running the check.
+- **Where your data goes.**
+  - What an agent reads goes to Anthropic to run the model: your email for Commitments and Inbox tidy, and your hub for all three.
+  - Results go to your Notion hub, as push notifications to you, and, for a nudge you approve, as an unsent Gmail draft.
+  - There is no Sardon server, and nothing goes to the kit's author.
+  - Weather sends MET Norway (api.met.no) map coordinates, never a place name. For a city not in the kit's built-in list of 80, it first sends the city name to a place-name lookup (Open-Meteo).
+  - Full table: [THREAT_MODEL.md](THREAT_MODEL.md#where-your-data-goes).
+- **What it can reach.**
+  - **Connectors:** each routine gets only the connectors setup gives it: Notion and Gmail for Commitments and Inbox tidy, Notion only for Weather. Setup then shows you what each routine actually got.
+  - **Deny lists:** every agent's deny list removes Notion's delete and move. The two Gmail agents' lists also remove Gmail's send, reply, forward, trash and label tools. Commitments keeps create-draft, for nudges you approve. The deny list is what's enforced; a routine's *allowed* tool list limits nothing.
+  - **Approvals:** agents read your email and write to the hub without asking. Anything else is proposed in the hub and waits for you. That wait is an instruction to the model, not a technical block.
+  - **The check:** a script that took no part in the run checks each agent against a fixed list of facts. In this kit you run it by hand (see below).
+  - The Notion connector can still reach your whole workspace. See [Safety](#safety).
+
 ## How the check runs
 
 - **In the full build** it runs unattended every morning at 09:05, as part of a daily health check, at a pinned commit of the script. It writes only the Check and Check reason columns, then checks its own writes.
