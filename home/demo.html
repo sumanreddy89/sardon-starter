@@ -127,7 +127,43 @@ section { display: grid; gap: 12px; min-width: 0; align-content: start; }
 .wx-trip { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13.5px; }
 .wx-trip:first-of-type { border-top: 0; padding-top: 0; }
 .wx-foot { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+.wx-card { grid-template-columns: minmax(0, 1fr); } 
+.wx-chart { max-width: 100%; overflow-x: auto; border-top: 1px solid var(--line); padding-top: 6px; -webkit-overflow-scrolling: touch; }
+.wx-chart svg { display: block; }
+.wx-chart .hr { cursor: pointer; }
+.wx-chart text { font: 10px var(--body); fill: var(--muted); }
+.wx-chart .tl { fill: var(--bad); font-weight: 700; }
+.wx-chart .day { fill: var(--ink); font-weight: 700; }
+.wx-chart .sym { font-size: 13px; fill: var(--ink); }
+.wx-tip { font-size: 12.5px; font-family: var(--mono); color: var(--muted); min-height: 1.4em; }
+.wx-tip b { color: var(--ink); font-family: var(--body); }
 @media (max-width: 760px) { .wx { grid-template-columns: minmax(0, 1fr); } }
+
+.agenda { display: grid; gap: 10px; }
+.ag-day { display: grid; gap: 2px; }
+.ag-day-label { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ag-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); }
+.ag-day-label + .ag-row { border-top: 0; }
+.ag-time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+.ag-main { min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.ag-title { font-weight: 600; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.ag-title:hover { text-decoration: underline; }
+.ag-meta { color: var(--muted); font-size: 12.5px; }
+.ag-row .chip { white-space: nowrap; }
+.ag-invites { background: var(--warn-soft, rgba(240,180,60,.12)); border-radius: 10px; padding: 8px 12px; display: grid; gap: 4px; }
+.ag-invites .ag-row { grid-template-columns: 1fr; border-top: 0; padding: 2px 0; }
+.ag-past { opacity: .5; }
+.ag-held { display: grid; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.ag-held-row { display: grid; gap: 2px; padding: 4px 0; }
+.ag-small { font-size: 12px; }
+.ag-held .ag-meta { overflow-wrap: anywhere; }
+.ag-rsvp { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-top: 4px; }
+.ag-rsvp .btn { min-height: 36px; }
+.ag-hold { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ag-fail { flex-basis: 100%; color: var(--bad); }
+.ag-empty { color: var(--muted); font-size: 13.5px; padding: 4px 0; }
+@media (max-width: 480px) { .ag-row { grid-template-columns: 74px minmax(0, 1fr); } }
+
 
 .value { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .vstat { padding: 14px 16px; display: grid; gap: 2px; border-left: 1px solid var(--line); min-width: 0; }
@@ -166,6 +202,7 @@ input[type="text"], input[type="date"], select, textarea { background: var(--bg)
 .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 10px 14px;
   font: 700 15px var(--display); color: var(--muted); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+@media (max-width: 380px) { .tabs { gap: 0; } .tabs button { padding: 10px 9px; } } 
 .tab-count { font: 600 12px var(--body); background: var(--warn-soft); color: var(--warn); border-radius: 999px; padding: 0 7px; }
 .tab-count:empty { display: none; }
 .pane { display: grid; gap: 28px; min-width: 0; }
@@ -228,6 +265,18 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 
 .list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .list-head { padding: 10px 14px 0; }
+.list-head h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.td-add { display: flex; gap: 8px; margin-bottom: 6px; } .td-add input { flex: 1; min-width: 0; }
+.td-preview { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin: 6px 0 12px; font-size: 14px; }
+.td-preview ul { margin: 6px 0 8px 18px; padding: 0; }
+.td-hint { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+.row.td { display: flex; align-items: flex-start; gap: 10px; } .td-body { flex: 1; min-width: 0; }
+.td-tick input { width: 18px; height: 18px; margin: 3px 0 0; }
+.row.td.done .row-title { text-decoration: line-through; color: var(--muted); }
+.td-lock { border: 0; background: none; color: var(--muted); opacity: .55; padding: 4px; cursor: pointer; border-radius: 6px; }
+.td-lock.on { opacity: 1; color: var(--ink); }
+.other-notes { margin-top: 10px; } .other-notes > summary { cursor: pointer; font-size: 13.5px; color: var(--muted); padding: 4px 0; }
+.other-notes[open] > summary { margin-bottom: 6px; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 14px; border-top: 1px solid var(--line); align-items: center; }
 .list > .row:first-child, .list-head + .row { border-top: 0; }
 .row-title { font-weight: 500; overflow-wrap: anywhere; }
@@ -326,6 +375,11 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       <div class="sec-head"><h2 id="h-now">Now</h2><span class="sec-note" id="now-note">Ranked by the morning brief</span></div>
       <div class="now" id="now"><div class="state">Loading your top three…</div></div>
     </section>
+    <section aria-labelledby="h-agenda">
+      <div class="sec-head"><h2 id="h-agenda">Agenda</h2><span class="sec-note" id="agenda-note">Today + 7 days · Google Calendar</span></div>
+      <div id="agenda"><div class="state">Loading your calendar…</div></div>
+      <div id="held" class="ag-held" hidden></div>
+    </section>
     <section aria-labelledby="h-wx">
       <div class="sec-head"><h2 id="h-wx">Weather</h2><span class="sec-note" id="wx-note">From yr.no (MET Norway)</span></div>
       <div id="weather"><div class="state">Loading the forecast…</div></div>
@@ -342,11 +396,26 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
           <div class="list" id="promises"><div class="state">Loading…</div></div>
         </section>
         <section aria-labelledby="h-notes" data-hide-empty>
-          <div class="sec-head"><h2 id="h-notes">Open notes</h2><span class="sec-note">Resolve when sorted, so agents stop flagging it</span></div>
+          <div class="sec-head"><h2 id="h-notes">Needs your decision</h2><span class="sec-note">Decisions, and clashes in the next 7 days</span></div>
           <div class="list" id="notes"><div class="state">Loading…</div></div>
+          <details class="other-notes" id="other-notes" hidden>
+            <summary>Other notes <span id="other-count"></span></summary>
+            <p class="td-hint">FYIs and notes with no kind yet. Each closes on its date.</p>
+            <div class="list" id="other-list"></div>
+          </details>
         </section>
       </div>
       <div class="stack">
+        <section aria-labelledby="h-todos">
+          <div class="sec-head"><h2 id="h-todos">To-dos</h2><span class="sec-note">Yours alone: agents only read them</span></div>
+          <form class="td-add" id="td-form" aria-label="Add a to-do">
+            <input type="text" id="td-text" placeholder="Flat move: book a van, change address by 20 Dec" aria-label="Add a to-do">
+            <button class="btn primary" id="td-go" type="submit">Add</button>
+          </form>
+          <p class="td-hint">"Project: item, item" adds one per item · plain text adds a general to-do · "by 20 Dec" sets a due date</p>
+          <div class="td-preview" id="td-preview" hidden></div>
+          <div class="list" id="todos"><div class="state">Loading…</div></div>
+        </section>
         <section aria-labelledby="h-soon">
           <div class="sec-head"><h2 id="h-soon">Coming up</h2><span class="sec-note">Next 30 days</span></div>
           <div class="list" id="soon"><div class="state">Loading…</div></div>
@@ -373,7 +442,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       <form id="add-form" aria-label="Tell your agents" hidden>
       <div class="seg" role="group" aria-label="What to add">
         <button type="button" id="kind-fact" aria-pressed="true">Fact</button>
-        <button type="button" id="kind-note" aria-pressed="false">Reminder</button>
+        <button type="button" id="kind-note" aria-pressed="false">Note</button>
       </div>
       <div class="field-row">
         <input type="text" id="add-text" class="grow" placeholder="Lisbon hotel booked" aria-label="What to tell your agents">
@@ -435,6 +504,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 <script>
 (function () {
   const SERVER = "Notion";
+  const RUN_TZ = "Europe/Berlin";
   const GMAIL = "Gmail";
   const DS = {
     now: "collection://demo-37c3e38b39c6",
@@ -445,7 +515,8 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     promises: "collection://demo-1f169957df4d",
     value: "collection://demo-13fb9807f0e9",
     weather: "collection://demo-4d596849eae6",
-    feedback: "collection://demo-98f1cf5526d3"
+    feedback: "collection://demo-98f1cf5526d3",
+    todos: "collection://demo-b462050e1bb1"
   };
   const dsId = (key) => DS[key].replace("collection://", "");
   const VIEW = {
@@ -459,7 +530,8 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     value: "view://demo-9a1ea239",
     weather: "view://demo-c0eaaedd",
     feedback: "view://demo-a2fc97c3",
-    changes: "view://demo-c54c57a1"
+    changes: "view://demo-c54c57a1",
+    todos: "view://demo-f3ba7c9a"
   };
   const AGENTS = [
     ["Morning brief", 4], ["Commitments", 4], ["Inbox tidy", 8], ["Subscription watch", 32], ["Paperwork", 32],
@@ -483,7 +555,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     if (n === 0) return "today"; if (n === 1) return "tomorrow"; if (n === -1) return "yesterday";
     return n > 0 ? "in " + n + " days" : -n + " days ago"; };
   const pageId = (url) => { const m = String(url || "").match(/([0-9a-f]{32})/i); return m ? m[1] : null; };
-  const cleanMd = (s) => String(s || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\\~/g, "~");
+  const cleanMd = (s) => String(s || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   const shortToday = () => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
   let toastTimer;
@@ -497,7 +569,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     toastTimer = setTimeout(() => { t.hidden = true; }, action ? 10000 : 3400);
   }
 
-  const TAB_OF = { "h-now": "today", "h-wx": "today", "h-approve": "today", "h-promises": "today", "h-notes": "today", "h-soon": "today",
+  const TAB_OF = { "h-now": "today", "h-agenda": "today", "h-wx": "today", "h-approve": "today", "h-promises": "today", "h-notes": "today", "h-soon": "today", "h-todos": "today",
     "h-value": "agents", "h-rate": "agents", "h-alert": "agents", "h-agents": "agents" };
   const TABS = ["today", "agents"];
   function tabCounts(items) {
@@ -551,7 +623,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       const list = sec.querySelector(".list"), only = list && list.children.length === 1 ? list.firstElementChild : null;
       const empty = !!(only && only.matches(".empty"));
       if (only && only.matches(".state:not(.err)")) settled = false;
-      const extra = sec.querySelector("#mine:not([hidden])");
+      const extra = sec.querySelector("#mine:not([hidden]), #other-notes:not([hidden])");
       sec.hidden = empty && !extra; if (!sec.hidden) shown++;
     });
     const probs = $("agents-problems"), first = probs.firstElementChild;
@@ -585,10 +657,21 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
   let mcp = null;
   const lastData = {};
 
+  function fromNotion(v) {
+    if (typeof v === "string") return v.replace(/\\([!-\/:-@[-`{-~])|<br\s*\/?>/gi, (_, ch) => (ch === undefined ? "\n" : ch));
+    if (Array.isArray(v)) return v.map(fromNotion);
+    if (v && typeof v === "object") { const o = {}; for (const k of Object.keys(v)) o[k] = fromNotion(v[k]); return o; }
+    return v;
+  }
   function rowsOf(result) {
     let p = result && result.payload;
     if (typeof p === "string") { try { p = JSON.parse(p); } catch (_) { p = null; } }
-    return (p && Array.isArray(p.results)) ? p.results : [];
+    return (p && Array.isArray(p.results)) ? fromNotion(p.results) : [];
+  }
+  function pageTextOf(result) {
+    let p = result && result.payload;
+    if (typeof p === "string") { try { p = JSON.parse(p); } catch (_) { p = { text: p }; } }
+    return fromNotion((p && p.text) || "");
   }
 
   function query(key, pageSize, render, sections) {
@@ -639,8 +722,74 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     const pg = p && Array.isArray(p.pages) && p.pages[0];
     return pg ? (pg.id || pageId(pg.url)) : null;
   }
+  function createdIds(res) {
+    let p = res && res.payload;
+    if (typeof p === "string") { try { p = JSON.parse(p); } catch (_) { p = null; } }
+    return (p && Array.isArray(p.pages) ? p.pages : []).map((pg) => pg.id || pageId(pg.url)).filter(Boolean);
+  }
   const withdrawFact = (id) => id && update(id, W.withdrawFact(), null, []);
 
+  const TODO_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const TODO_DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  function todoDue(text, today) {
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const base = new Date(today + "T12:00:00Z");
+    const m = String(text).match(/^(.*)[\s,]*\bby\s+([a-z0-9/ .]+?)\.?\s*$/i);
+    if (!m) return { rest: String(text).trim(), due: null };
+    const w = m[2].trim().toLowerCase();
+    let due = null, mm, dd;
+    const ahead = (mo, day) => { let y = base.getUTCFullYear(); let d = new Date(Date.UTC(y, mo, day, 12));
+      if (d.getUTCMonth() !== mo) return null; if (iso(d) < today) d = new Date(Date.UTC(y + 1, mo, day, 12)); return iso(d); };
+    let x;
+    if (w === "today") due = today;
+    else if (w === "tomorrow") { const d = new Date(base); d.setUTCDate(d.getUTCDate() + 1); due = iso(d); }
+    else if ((x = TODO_DAYS.indexOf(w.slice(0, 3))) >= 0 && /^[a-z]+$/.test(w)) { const d = new Date(base); d.setUTCDate(d.getUTCDate() + ((x - d.getUTCDay() + 7) % 7 || 7)); due = iso(d); }
+    else if ((x = w.match(/^(\d{1,2})\s*([a-z]{3})[a-z]*$/))) { mm = TODO_MONTHS.indexOf(x[2]); dd = +x[1]; if (mm >= 0) due = ahead(mm, dd); }
+    else if ((x = w.match(/^([a-z]{3})[a-z]*\s*(\d{1,2})$/))) { mm = TODO_MONTHS.indexOf(x[1]); dd = +x[2]; if (mm >= 0) due = ahead(mm, dd); }
+    else if ((x = w.match(/^(\d{1,2})\/(\d{1,2})$/))) due = ahead(+x[2] - 1, +x[1]);
+    return due ? { rest: m[1].trim(), due } : { rest: String(text).trim(), due: null };
+  }
+  function parseTodos(text, today) {
+    const { rest, due } = todoDue(String(text || "").trim(), today);
+    if (!rest) return null;
+    const m = rest.match(/^([^:]{1,40}):\s*(.+)$/);
+    const project = m ? m[1].trim() : "";
+    const body = m ? m[2] : rest;
+    const items = (m ? body.split(/\s*[,;]\s*|\s+and\s+(?=[^,]*$)/) : [body])
+      .map((s) => s.replace(/^and\s+/i, "").trim()).filter(Boolean).map((s) => s.slice(0, 200));
+    return items.length ? { project, items, due } : null;
+  }
+  const isDone = (r) => r.Done === "__YES__" || r.Done === true;
+  function todoGroups(rows, today) {
+    const keep = (rows || []).filter((r) => r && r["To-do"] && !/^Withdrawn: /.test(r["To-do"]) &&
+      (!isDone(r) || (r["date:Done on:start"] || "").slice(0, 10) >= today));
+    const by = new Map();
+    keep.forEach((r) => { const p = String(r.Project || "").trim(); if (!by.has(p)) by.set(p, []); by.get(p).push(r); });
+    const due = (r) => (r["date:Due:start"] || "9999").slice(0, 10);
+    const groups = [...by.entries()].map(([project, list]) => ({ project, rows: list.sort((a, b) =>
+      (isDone(a) - isDone(b)) || due(a).localeCompare(due(b)) || String(b["date:Added:start"] || "").localeCompare(String(a["date:Added:start"] || ""))) }));
+    const first = (g) => g.rows.filter((r) => !isDone(r)).map(due).sort()[0] || "9999";
+    return groups.sort((a, b) => (a.project === "" ? -1 : b.project === "" ? 1 : 0) || first(a).localeCompare(first(b)) || a.project.localeCompare(b.project));
+  }
+  function noteLists(rows, today) {
+    const plus7 = new Date(today + "T12:00:00Z"); plus7.setUTCDate(plus7.getUTCDate() + 7);
+    const week = plus7.toISOString().slice(0, 10);
+    const open = (rows || []).filter((r) => r && r.Status === "Open");
+    const exp = (r) => (r["date:Expires:start"] || "").slice(0, 10);
+    const decide = open.filter((r) => r.Kind === "Decision" || (r.Kind === "Clash" && exp(r) && exp(r) >= today && exp(r) <= week));
+    const other = open.filter((r) => (!r.Kind || r.Kind === "FYI") && (!exp(r) || exp(r) >= today));
+    const pastDecisions = decide.filter((r) => r.Kind === "Decision" && exp(r) && exp(r) < today);
+    return { decide, other, pastDecisions };
+  }
+  function nextIdeasRun(todayIso, hour) {
+    const d = new Date(todayIso + "T12:00:00Z");
+    for (let i = 0; i < 8; i++) {
+      const day = d.getUTCDay();
+      if ((day === 3 || day === 6) && (i > 0 || hour < 10)) return d.toISOString().slice(0, 10);
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+    return null;
+  }
   function makeWrites(ctx) {
     const was = (v) => (v == null || v === "") ? null : v;
     const day = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -670,8 +819,10 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       used: (r, value) => ({ forward: { "Used?": value }, back: { "Used?": was(r["Used?"]) } }),
       rate: (r, value) => ({ forward: { "Useful?": value }, back: { "Useful?": was(r["Useful?"]) } }),
       factDone: (r) => ({
-        forward: Object.assign({ Value: "Done (" + o + ", " + ctx.short() + ")", "Updated by": o }, date("Updated", ctx.today())),
-        back: { Value: was(r.Value), "Updated by": was(r["Updated by"]), "date:Updated:start": was(r["date:Updated:start"]), "date:Updated:is_datetime": 0 } }),
+        forward: date("Done on", ctx.today()),
+        back: { "date:Done on:start": was(r["date:Done on:start"]), "date:Done on:is_datetime": 0 } }),
+      factIsDone: (r) => /^(done|sorted|cancelled)/i.test(r.Value || "") ||
+        (!!r["date:Done on:start"] && r["date:Done on:start"].slice(0, 10) >= (r["date:Updated:start"] || "").slice(0, 10)),
       nowFlag: (flag) => ({ forward: { [flag]: "__YES__" }, back: { [flag]: "__NO__" } }),
       nowSeen: (r, nowIso) => {
         const ranked = (r["date:Ranked on:start"] || "").slice(0, 10), seen = r["date:Seen at:start"];
@@ -697,6 +848,13 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       withdrawFact: () => Object.assign({ Value: "Withdrawn by " + o + " (added by mistake)", "Updated by": o },
         date("Updated", ctx.today()), date("Valid until", day(ctx.today(), -1))),
       withdrawNote: () => ({ Status: "Resolved", "Resolved by": o + " (added by mistake)" }),
+      newTodo: (item, project, due) => Object.assign({ "To-do": String(item).slice(0, 200), Done: "__NO__", Private: "__NO__" },
+        project ? { Project: String(project).slice(0, 60) } : {}, date("Added", ctx.today()), due ? date("Due", due) : {}),
+      withdrawTodo: (item) => Object.assign({ "To-do": "Withdrawn: " + String(item).slice(0, 180), Done: "__YES__" }, date("Done on", ctx.today())),
+      todoDone: (r, on) => on
+        ? { forward: Object.assign({ Done: "__YES__" }, date("Done on", ctx.today())), back: { Done: "__NO__", "date:Done on:start": was(r["date:Done on:start"]), "date:Done on:is_datetime": 0 } }
+        : { forward: { Done: "__NO__", "date:Done on:start": null, "date:Done on:is_datetime": 0 }, back: Object.assign({ Done: "__YES__" }, date("Done on", (r["date:Done on:start"] || ctx.today()).slice(0, 10))) },
+      todoPrivate: (on) => ({ forward: { Private: on ? "__YES__" : "__NO__" }, back: { Private: on ? "__NO__" : "__YES__" } }),
       withdrawReport: () => ({ Status: "Not a fault", Reply: "Withdrawn by " + o })
     };
   }
@@ -716,11 +874,322 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
   function btn(label, cls) { const b = el("button", "btn" + (cls ? " " + cls : ""), label); b.type = "button"; return b; }
   function link(text, href) { const a = el("a", null, text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
 
+  const AGENDA_DAYS = 8;
+  const agDay = (ms, tz) => new Date(ms).toLocaleDateString("en-CA", { timeZone: tz });
+  const agAddDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  function agendaItems(events, tz) {
+    const out = [];
+    for (const e of Array.isArray(events) ? events : []) {
+      if (!e || e.status === "cancelled" || !e.start) continue;
+      const me = (e.attendees || []).find((a) => a && a.self);
+      const mine = me ? me.responseStatus : "accepted";
+      if (mine === "declined") continue;
+      const allDay = !!e.start.date && !e.start.dateTime;
+      const start = allDay ? null : Date.parse(e.start.dateTime), end = allDay ? null : Date.parse((e.end && e.end.dateTime) || e.start.dateTime);
+      if (!allDay && !Number.isFinite(start)) continue;
+      const link = typeof e.htmlLink === "string" && e.htmlLink.startsWith("https://") ? e.htmlLink : null;
+      const video = typeof e.conferenceUrl === "string" && e.conferenceUrl.startsWith("https://") ? e.conferenceUrl : null;
+      out.push({ id: String(e.id || out.length), title: String(e.summary || "(no title)"), allDay, start, end: Number.isFinite(end) && end > start ? end : start,
+        firstDay: allDay ? e.start.date : agDay(start, tz), lastDay: allDay ? agAddDays((e.end && e.end.date) || agAddDays(e.start.date, 1), -1) : agDay(Math.max(start, (Number.isFinite(end) ? end : start) - 1), tz),
+        pending: mine === "needsAction", maybe: mine === "tentative", free: e.transparency === "transparent",
+        invited: !!me && !(e.organizer && e.organizer.self), recurring: !!e.recurringEventId,
+        guests: (e.attendees || []).filter((a) => a && !a.self && !a.resource).length, link, video, clashes: [] });
+    }
+    const timed = out.filter((it) => !it.allDay && !it.free && it.end > it.start && it.end - it.start < 864e5);
+    for (let i = 0; i < timed.length; i++) for (let j = i + 1; j < timed.length; j++) {
+      const a = timed[i], b = timed[j];
+      if (a.start < b.end && b.start < a.end) { a.clashes.push(b.title); b.clashes.push(a.title); }
+    }
+    return out;
+  }
+  function agendaDays(items, todayIso, n) {
+    const days = [];
+    for (let k = 0; k < n; k++) {
+      const d = agAddDays(todayIso, k);
+      const on = items.filter((it) => it.firstDay <= d && d <= it.lastDay)
+        .sort((a, b) => (b.allDay - a.allDay) || ((a.start || 0) - (b.start || 0)) || a.title.localeCompare(b.title));
+      if (on.length || k === 0) days.push({ date: d, items: on });
+    }
+    return days;
+  }
+  function agendaTime(it, tz) {
+    if (it.allDay) return "All day";
+    const f = (ms) => new Date(ms).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
+    return it.end > it.start ? f(it.start) + "–" + f(it.end) : f(it.start);
+  }
+  function agendaDayLabel(d, todayIso) {
+    if (d === todayIso) return "Today";
+    if (d === agAddDays(todayIso, 1)) return "Tomorrow";
+    return new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  }
+  function agendaTimeOn(it, day, tz) {
+    if (it.allDay || it.firstDay === it.lastDay || day === it.firstDay) return agendaTime(it, tz);
+    if (day === it.lastDay) return "until " + new Date(it.end).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
+    return "All day";
+  }
+  function agendaSpanNote(it, day) {
+    if (it.firstDay === it.lastDay) return "";
+    const span = Math.round((Date.parse(it.lastDay + "T12:00:00Z") - Date.parse(it.firstDay + "T12:00:00Z")) / 864e5) + 1;
+    const nth = Math.round((Date.parse(day + "T12:00:00Z") - Date.parse(it.firstDay + "T12:00:00Z")) / 864e5) + 1;
+    if (!it.allDay && span === 2) return day === it.firstDay ? "ends next day" : "from the day before";
+    return "day " + nth + " of " + span;
+  }
+  function agendaPayload(result) {
+    let p = result && result.payload;
+    if (typeof p === "string") { try { p = JSON.parse(p); } catch (_) { return null; } }
+    if (!p || typeof p !== "object" || Array.isArray(p)) return null;
+    if (Array.isArray(p.events)) return p;
+    if (p.events === undefined && (typeof p.timeZone === "string" || typeof p.accessRole === "string")) return Object.assign({}, p, { events: [] });
+    return null;
+  }
+  function agendaProblem(kind) {
+    switch (kind) {
+      case "server_not_connected": return { text: "Google Calendar isn't connected, so there's no agenda. Add it in claude.ai Settings → Connectors." };
+      case "needs_reauth": return { text: "Google Calendar needs you to sign in again (claude.ai Settings → Connectors), so there's no agenda right now." };
+      case "selection_required": return { text: "Choose which Google Calendar connector Home should use when claude.ai asks." };
+      case "not_in_manifest": case "approval_required": return { text: "Home needs your OK to read your calendar.", ask: true };
+      case "blocked_by_policy": return { text: "Your organisation's settings block calendar reading here." };
+      case "slow": return { text: "Google Calendar is slow to answer; your agenda will appear when it does." };
+      case "bad_response": return { text: "Google Calendar sent an answer Home can't read, so the agenda is hidden. Open Google Calendar instead." };
+      default: return { text: "Couldn't load your calendar just now. It'll try again shortly." };
+    }
+  }
+  function agendaRange(todayIso, n) { return { startTime: todayIso + "T00:00:00", endTime: agAddDays(todayIso, n) + "T00:00:00" }; }
+
+  const HELD_QUERY = 'subject:"invitation from an unknown sender" newer_than:7d';
+  function heldParse(subject) {
+    const m = /^(Updated invitation|Invitation)(?: with note)? from an unknown sender: ([\s\S]+)$/i.exec(String(subject || "").trim());
+    if (!m) return null;
+    let rest = m[2].replace(/\s*\([^()]*@[^()]*\)\s*$/, "");
+    const at = rest.lastIndexOf(" @ ");
+    if (at <= 0) return null;
+    return { updated: /^updated/i.test(m[1]), title: rest.slice(0, at).trim(), when: rest.slice(at + 3).trim() };
+  }
+  function gmailIdMs(id) {
+    if (!/^[0-9a-f]{12,20}$/i.test(String(id || ""))) return null;
+    const ms = Number(BigInt("0x" + id) >> 20n);
+    return ms > Date.UTC(2020, 0, 1) && ms < Date.UTC(2100, 0, 1) ? ms : null;
+  }
+  const newerId = (a, b) => { try { return BigInt("0x" + a) > BigInt("0x" + b); } catch (_) { return String(a) > String(b); } };
+  function heldInvites(payload, agendaTitles) {
+    const best = new Map();
+    for (const t of (payload && Array.isArray(payload.threads)) ? payload.threads : []) {
+      for (const msg of (t && Array.isArray(t.messages)) ? t.messages : []) {
+        const p = heldParse(msg && msg.subject);
+        const id = String((msg && msg.id) || "");
+        if (!p || !/^[0-9a-f]+$/i.test(id)) continue;
+        const sender = String(msg.sender || "").trim();
+        const key = sender.toLowerCase() + "|" + p.title.toLowerCase();
+        const cur = best.get(key);
+        if (cur && !newerId(id, cur.id)) continue;
+        const thread = String(msg.threadId || (t && t.id) || id);
+        best.set(key, { id, sender, title: p.title, when: p.when, updated: p.updated, arrived: gmailIdMs(id),
+          link: /^[0-9a-f]+$/i.test(thread) ? "https://mail.google.com/mail/#all/" + thread : null });
+      }
+    }
+    return [...best.values()].filter((h) => !(agendaTitles && agendaTitles.has(h.title.toLowerCase())))
+      .sort((a, b) => (newerId(a.id, b.id) ? -1 : 1));
+  }
+
+  const RSVP_HOLD_MS = 5000;
+  const RSVP = {
+    accepted: { verb: "Accept", doing: "Accepting", done: "Accepted" },
+    tentative: { verb: "Maybe", doing: "Answering maybe", done: "Answered maybe" },
+    declined: { verb: "Decline", doing: "Declining", done: "Declined" }
+  };
+  function rsvpInput(it, status) {
+    if (!it || typeof it.id !== "string" || !it.id || !it.invited || !Object.prototype.hasOwnProperty.call(RSVP, status)) return null;
+    return { eventId: it.id, responseStatus: status };
+  }
+  function holdThenSend(ms, send, onTick, timers) {
+    const T = timers || { setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (i) => clearTimeout(i),
+      setInterval: (f, ms) => setInterval(f, ms), clearInterval: (i) => clearInterval(i) };
+    let left = Math.ceil(ms / 1000), over = false;
+    const iv = T.setInterval(() => { left -= 1; if (left > 0 && !over) onTick(left); }, 1000);
+    const to = T.setTimeout(() => { if (over) return; over = true; T.clearInterval(iv); send(); }, ms);
+    onTick(left);
+    return { cancel() { if (over) return false; over = true; T.clearTimeout(to); T.clearInterval(iv); return true; } };
+  }
+
+  const agendaState = { items: null, more: false };
+  function agendaRow(it, tz, opts, day) {
+    const r = el("div", "ag-row" + (!it.allDay && it.end <= Date.now() ? " ag-past" : ""));
+    r.appendChild(el("span", "ag-time", opts && opts.withDay ? agendaDayLabel(it.firstDay, todayISO()) + " " + agendaTime(it, tz) : agendaTimeOn(it, day, tz)));
+    const main = el("div", "ag-main");
+    const t = it.link ? el("a", "ag-title", it.title) : el("span", "ag-title", it.title);
+    if (it.link) { t.href = it.link; t.target = "_blank"; t.rel = "noopener"; t.title = "Open in Google Calendar"; }
+    main.appendChild(t);
+    if (it.pending) main.appendChild(el("span", "chip warn", "Invite: not answered"));
+    if (it.maybe) main.appendChild(el("span", "chip plain", "Maybe"));
+    if (it.clashes.length) main.appendChild(el("span", "chip bad", "Clashes with " + it.clashes[0] + (it.clashes.length > 1 ? " +" + (it.clashes.length - 1) : "")));
+    const meta = [];
+    const span = day ? agendaSpanNote(it, day) : "";
+    if (span) meta.push(span);
+    if (it.guests) meta.push(it.guests + (it.guests === 1 ? " guest" : " guests"));
+    if (it.video) meta.push("video call");
+    if (meta.length) main.appendChild(el("span", "ag-meta", meta.join(" · ")));
+    if (opts && opts.answer && it.invited) main.appendChild(rsvpBox(it));
+    r.appendChild(main);
+    return r;
+  }
+  const rsvpState = {};
+  function rsvpBox(it) {
+    const box = el("div", "ag-rsvp"); box.dataset.rsvp = it.id;
+    drawRsvp(box, it);
+    return box;
+  }
+  function drawRsvp(box, it) {
+    const st = rsvpState[it.id];
+    box.replaceChildren();
+    if (st && st.phase === "holding") {
+      box.appendChild(el("span", "ag-hold", RSVP[st.status].doing + " in " + st.left + " s"));
+      const u = el("button", "btn", "Undo"); u.type = "button";
+      u.onclick = () => { if (st.hold.cancel()) { delete rsvpState[it.id]; redrawRsvp(it); } };
+      box.appendChild(u);
+      return;
+    }
+    if (st && st.phase === "sending") { box.appendChild(el("span", "ag-hold", "Sending…")); return; }
+    if (st && st.phase === "sent") { box.appendChild(el("span", "chip good", RSVP[st.status].done + " ✓")); box.appendChild(el("span", "ag-meta", "To change it, answer again here or in Google Calendar.")); return; }
+    if (st && st.phase === "failed") box.appendChild(el("div", "ag-meta ag-fail", st.msg));
+    ["accepted", "tentative", "declined"].forEach((status) => {
+      const b = el("button", "btn" + (status === "accepted" ? " primary" : ""), RSVP[status].verb); b.type = "button";
+      b.onclick = () => startRsvp(it, status);
+      box.appendChild(b);
+    });
+    if (it.recurring) box.appendChild(el("span", "ag-meta", "Answers this date only"));
+  }
+  function redrawRsvp(it) { document.querySelectorAll("[data-rsvp]").forEach((b) => { if (b.dataset.rsvp === it.id) drawRsvp(b, it); }); }
+  function startRsvp(it, status) {
+    const input = rsvpInput(it, status);
+    if (!input || !mcp) return;
+    const st = { status, phase: "holding", left: Math.ceil(RSVP_HOLD_MS / 1000), title: it.title };
+    rsvpState[it.id] = st;
+    st.hold = holdThenSend(RSVP_HOLD_MS, () => {
+      st.phase = "sending"; redrawRsvp(it);
+      mcp.callTool(CAL, "respond_to_event", input).then(() => {
+        st.phase = "sent"; redrawRsvp(it);
+        toast(RSVP[status].done + ": " + it.title);
+        mcp.invalidate(CAL, "list_events").catch(() => {});
+      }).catch((e) => {
+        const code = e && e.code;
+        st.phase = "failed";
+        st.msg = (["server_not_connected", "needs_reauth", "blocked_by_policy", "selection_required"].includes(code) ? agendaProblem(code).text
+          : code === "approval_required" || code === "not_in_manifest" ? "Home needs your OK to answer invites; tap again to allow."
+          : "Couldn't send your answer" + (e && e.message ? ": " + String(e.message).slice(0, 120) : "") + ". Nothing changed.");
+        redrawRsvp(it);
+      });
+    }, (left) => { st.left = left; redrawRsvp(it); });
+  }
+  function renderAgenda(payload) {
+    const box = $("agenda"), tz = (payload && payload.timeZone) || RUN_TZ, today = todayISO();
+    const items = agendaItems(payload && payload.events, tz);
+    agendaState.items = items; agendaState.more = !!(payload && payload.nextPageToken);
+    box.replaceChildren(); box.className = "agenda";
+    const pending = items.filter((it) => it.pending || (rsvpState[it.id] && rsvpState[it.id].phase !== "failed"));
+    const gone = Object.keys(rsvpState).filter((id) => rsvpState[id].phase === "sent" && !items.some((it) => it.id === id));
+    if (pending.length || gone.length) {
+      const inv = el("div", "ag-invites");
+      const open = pending.filter((it) => it.pending && !rsvpState[it.id]).length;
+      inv.appendChild(el("span", "ag-day-label", open === 1 ? "1 invite to answer" : open ? open + " invites to answer" : "Invites answered"));
+      pending.forEach((it) => inv.appendChild(agendaRow(it, tz, { withDay: true, answer: true })));
+      gone.forEach((id) => {
+        const g = el("div", "ag-row"), st = rsvpState[id];
+        const main = el("div", "ag-main");
+        main.appendChild(el("span", "chip good", RSVP[st.status].done + " ✓"));
+        main.appendChild(el("span", "ag-title", st.title));
+        main.appendChild(el("span", "ag-meta", "Off your agenda now. To change it, open Google Calendar."));
+        g.appendChild(main); inv.appendChild(g);
+      });
+      box.appendChild(inv);
+    }
+    const days = agendaDays(items, today, AGENDA_DAYS);
+    days.forEach((d) => {
+      const day = el("div", "ag-day");
+      day.appendChild(el("span", "ag-day-label", agendaDayLabel(d.date, today)));
+      if (!d.items.length) day.appendChild(el("div", "ag-empty", "Nothing in your calendar today."));
+      d.items.forEach((it) => day.appendChild(agendaRow(it, tz, null, d.date)));
+      box.appendChild(day);
+    });
+    if (days.length === 1 && !days[0].items.length) box.appendChild(el("div", "ag-empty", "Nothing in the next 7 days either."));
+    if (agendaState.more) box.appendChild(el("div", "ag-meta", "More events than fit here: see Google Calendar."));
+    try { renderHeld(); } catch (_) {}
+    renderNeeds();
+  }
+  const CAL = "Google Calendar";
+  const AGENDA_SLOW_MS = 20000;
+  function agendaLine(kind, retry) {
+    const pr = agendaProblem(kind), box = $("agenda");
+    box.replaceChildren(); box.className = "";
+    const line = el("div", "state err", pr.text);
+    if (pr.ask && retry) { const b = el("button", "btn", "Allow"); b.type = "button"; b.onclick = retry; line.appendChild(document.createTextNode(" ")); line.appendChild(b); }
+    box.appendChild(line);
+  }
+  function showAgenda(result) {
+    const p = agendaPayload(result);
+    if (!p) { if (!agendaState.items) agendaLine("bad_response"); return false; }
+    try { renderAgenda(p); return true; } catch (_) { agendaState.items = null; agendaLine("bad_response"); return false; }
+  }
+  function loadAgenda() {
+    const input = Object.assign(agendaRange(todayISO(), AGENDA_DAYS), { orderBy: "startTime", pageSize: 250, timeZone: RUN_TZ });
+    let answered = false;
+    const slow = setTimeout(() => { if (!answered) agendaLine("slow"); }, AGENDA_SLOW_MS);
+    try {
+      mcp.watchTool(CAL, "list_events", input, (ev) => {
+        answered = true; clearTimeout(slow);
+        if (ev && ev.type === "data") { showAgenda(ev.result); return; }
+        const e = (ev && ev.error) || {};
+        const authz = ["needs_reauth", "server_not_connected", "blocked_by_policy", "approval_required", "not_in_manifest", "selection_required"].includes(e.code);
+        if (agendaState.items && !authz) return;
+        if (authz && agendaState.items) { agendaState.items = null; renderNeeds(); }
+        const retry = () => mcp.callTool(CAL, "list_events", input).then((r) => showAgenda(r)).catch((er) => agendaLine((er && er.code) || "other"));
+        agendaLine(e.code || "other", retry);
+      }, { cache: { staleTime: 300000, gcTime: 86400000 }, refetchInterval: 900000 });
+    } catch (e) { answered = true; clearTimeout(slow); agendaLine((e && e.code) || "other"); }
+  }
+
+  const heldState = { payload: null, failed: false };
+  function renderHeld() {
+    const box = $("held");
+    box.replaceChildren();
+    if (heldState.failed) { box.hidden = false; box.appendChild(el("div", "ag-meta", "Couldn't check Gmail for invitations held back from your calendar.")); return; }
+    const titles = agendaState.items ? new Set(agendaState.items.map((it) => it.title.toLowerCase())) : null;
+    const list = heldState.payload ? heldInvites(heldState.payload, titles) : [];
+    box.hidden = !list.length;
+    if (!list.length) return;
+    box.appendChild(el("span", "ag-day-label", "Not on your calendar yet"));
+    list.forEach((h) => {
+      const r = el("div", "ag-held-row");
+      const head = el("div", "ag-main");
+      head.appendChild(el("span", "ag-title", h.title));
+      head.appendChild(el("span", "ag-meta", h.when + (h.updated ? " · updated" : "")));
+      r.appendChild(head);
+      const from = "From " + h.sender + (h.arrived ? " · arrived " + new Date(h.arrived).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: RUN_TZ }) : "");
+      r.appendChild(el("div", "ag-meta", from));
+      const note = el("div", "ag-meta ag-small", "Adding this from the email also accepts it. ");
+      if (h.link) { const a = el("a", null, "Open email"); a.href = h.link; a.target = "_blank"; a.rel = "noopener"; note.appendChild(a); }
+      r.appendChild(note);
+      box.appendChild(r);
+    });
+  }
+  function loadHeld() {
+    try {
+      mcp.watchTool(GMAIL, "search_threads", { query: HELD_QUERY, pageSize: 20, view: "THREAD_VIEW_MINIMAL" }, (ev) => {
+        if (ev && ev.type === "data") {
+          let p = ev.result && ev.result.payload;
+          if (typeof p === "string") { try { p = JSON.parse(p); } catch (_) { p = null; } }
+          if (!p || typeof p !== "object") { heldState.failed = !heldState.payload; renderHeld(); return; }
+          heldState.payload = p; heldState.failed = false;
+        } else if (!heldState.payload) heldState.failed = true;
+        try { renderHeld(); } catch (_) { heldState.failed = true; }
+      }, { cache: { staleTime: 300000, gcTime: 86400000 }, refetchInterval: 900000 });
+    } catch (_) { heldState.failed = true; try { renderHeld(); } catch (__) {} }
+  }
+
   function renderNeeds() {
     syncEmpty();
     const box = $("needs");
-    if (!["proposed", "promises", "value", "runs", "feedback", "notes"].some((k) => lastData[k])) return;
-    const expired = W.expiredNotes(lastData.notes).length;
+    if (!["proposed", "promises", "value", "runs", "feedback", "notes"].some((k) => lastData[k]) && !agendaState.items) return;
+    const expired = noteLists(lastData.notes, todayISO()).pastDecisions.length;
     const broken = lastData.runs ? agentStatus(lastData.runs).filter((a) => a.problem).length : 0;
     const waitingFixes = (lastData.changes || []).length + (lastData.feedback || []).filter((r) => r.Status === "Waiting for Claude").length;
     const t = todayISO(), since = addDays(t, -7);
@@ -729,11 +1198,13 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     const wins = markSummary(lastData.value, t).notMarked;
     const sunday = sundayBeforeReview(new Date());
     const rate = (lastData.runs || []).filter((r) => (r["date:Date:start"] || "") >= since && !r["Useful?"] && !["Health check", "Setup", "Commitments", "Weather"].includes(r.Agent)).length;
+    const invites = agendaState.items ? agendaState.items.filter((it) => it.pending).length : 0;
     const items = [
-      { n: expired, label: expired === 1 ? "1 note expired" : expired + " notes expired", target: "h-notes", urgent: true, tone: "bad", counts: true },
+      { n: expired, label: expired === 1 ? "1 decision past its date" : expired + " decisions past their date", target: "h-notes", urgent: true, tone: "bad", counts: true },
       { n: broken, label: broken === 1 ? "1 agent failed a run or its check" : broken + " agents failed runs or checks", target: "h-alert", urgent: true, counts: true },
       { n: approvals, label: approvals === 1 ? "1 approval" : approvals + " approvals", target: "h-approve", urgent: true, counts: true },
       { n: waitingFixes, label: waitingFixes + (waitingFixes === 1 ? " fix waits" : " fixes wait") + " for Claude", target: "h-alert", urgent: true, counts: false },
+      { n: invites, label: invites === 1 ? "1 invite to answer" : invites + " invites to answer", target: "h-agenda", urgent: false, counts: true },
       { n: owe, label: owe + " promise" + (owe === 1 ? "" : "s") + " due", target: "h-promises", urgent: true, counts: true },
       { n: wins, label: notMarkedLabel(wins, sunday), target: "h-value", urgent: sunday, counts: true },
       { n: Math.min(rate, 12), label: Math.min(rate, 12) + " run" + (rate === 1 ? "" : "s") + " to rate", target: "h-rate", urgent: false, counts: true }
@@ -946,49 +1417,116 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 
   function renderNotes(rows) {
     const box = $("notes"); box.replaceChildren();
-    const expiredIds = new Set(W.expiredNotes(rows).map((r) => r.url));
-    rows = rows.filter((r) => r.Status === "Open").sort((a, b) =>
-      (expiredIds.has(b.url) - expiredIds.has(a.url)) ||
+    const L = noteLists(rows, todayISO());
+    const pastIds = new Set(L.pastDecisions.map((r) => r.url));
+    const decide = L.decide.sort((a, b) => (pastIds.has(b.url) - pastIds.has(a.url)) ||
       String(a["date:Expires:start"] || "9999").localeCompare(String(b["date:Expires:start"] || "9999")));
-    if (!rows.length) { box.appendChild(el("div", "empty", "No open notes.")); return; }
-    rows.forEach((r) => {
-      const isExpired = expiredIds.has(r.url);
-      const row = el("div", "row" + (isExpired ? " expired" : ""));
-      row.appendChild(el("div", "row-title", cleanMd(r.Note)));
-      const meta = el("div", "row-meta");
-      if (r["From agent"] === OWNER) meta.appendChild(el("span", null, "You"));
-      else if (r["From agent"]) {
-        const src = sourceReport(lastData.runs, r["From agent"], (r["date:Date:start"] || "").slice(0, 10));
-        meta.appendChild(src && src.url ? link("From " + (AGENT_LABEL[src.agent] || src.agent) + " · " + fmtDay(src.date) + " report", src.url) : el("span", null, "From " + r["From agent"]));
-      }
-      const exp = r["date:Expires:start"];
-      if (exp) { const n = daysBetween(todayISO(), exp.slice(0, 10));
-        meta.appendChild(el("span", "chip " + (n < 0 ? "bad" : n <= 2 ? "warn" : "plain"), (n < 0 ? "Expired " : "Until ") + fmtDay(exp))); }
-      if (isExpired) meta.appendChild(el("span", null, "Agents stopped raising it. Give it a new date or resolve it."));
-      row.appendChild(meta);
-      const acts = el("div", "actions");
-      const done = btn("Resolve");
-      done.onclick = () => apply(pageId(r.url), W.resolveNote(r), "Resolved. Agents will stop raising it.", [done], "Undone. The note is open again.");
-      const redate = btn(isExpired ? "Set new date" : "Change date", isExpired ? "primary" : null);
-      redate.onclick = () => {
-        const input = el("input"); input.type = "date"; input.min = todayISO();
-        input.value = exp && exp.slice(0, 10) >= todayISO() ? exp.slice(0, 10) : addDays(todayISO(), 2);
-        input.setAttribute("aria-label", "New end date for this note");
-        const save = btn("Save", "primary"), cancel = btn("Cancel");
-        cancel.onclick = () => renderNotes(lastData.notes || []);
-        save.onclick = () => {
-          const plan = W.setNoteExpiry(r, input.value);
-          if (!plan) { toast("Pick today or a later date."); return; }
-          apply(pageId(r.url), plan, "Agents will raise it again until " + fmtDay(input.value) + ".", [save, cancel], "Undone. The note keeps its old date.");
-        };
-        acts.replaceChildren(input, save, cancel);
-        input.focus();
+    if (!decide.length) box.appendChild(el("div", "empty", "Nothing needs your decision."));
+    decide.forEach((r) => box.appendChild(noteRow(r, pastIds.has(r.url))));
+    const other = L.other.sort((a, b) => String(a["date:Expires:start"] || "9999").localeCompare(String(b["date:Expires:start"] || "9999")));
+    const list = $("other-list"); list.replaceChildren();
+    other.forEach((r) => list.appendChild(noteRow(r, false)));
+    $("other-count").textContent = other.length ? "· " + other.length : "";
+    $("other-notes").hidden = !other.length;
+    syncEmpty();
+  }
+  function noteRow(r, isPast) {
+    const row = el("div", "row" + (isPast ? " expired" : ""));
+    row.appendChild(el("div", "row-title", cleanMd(r.Note)));
+    const meta = el("div", "row-meta");
+    if (r.Kind) meta.appendChild(el("span", "chip " + (r.Kind === "Clash" ? "warn" : "plain"), r.Kind + (r.Subject ? " · " + cleanMd(r.Subject) : "")));
+    if (r["From agent"] === OWNER) meta.appendChild(el("span", null, "You"));
+    else if (r["From agent"]) {
+      const src = sourceReport(lastData.runs, r["From agent"], (r["date:Date:start"] || "").slice(0, 10));
+      meta.appendChild(src && src.url ? link("From " + (AGENT_LABEL[src.agent] || src.agent) + " · " + fmtDay(src.date) + " report", src.url) : el("span", null, "From " + r["From agent"]));
+    }
+    const exp = r["date:Expires:start"];
+    if (exp) { const n = daysBetween(todayISO(), exp.slice(0, 10));
+      meta.appendChild(el("span", "chip " + (n < 0 ? "bad" : n <= 2 ? "warn" : "plain"), (n < 0 ? "Past " : r.Kind === "Clash" ? "On " : "Until ") + fmtDay(exp))); }
+    if (isPast) meta.appendChild(el("span", null, "Agents stopped raising it. Decide, give it a new date, or resolve it."));
+    row.appendChild(meta);
+    const acts = el("div", "actions");
+    const ask = askBtn("Tell me more about this note: \"" + cleanMd(r.Note) + "\". What, if anything, should I do?");
+    if (r.Kind === "FYI") { acts.append(ask); row.appendChild(acts); return row; }
+    const done = btn("Resolve");
+    done.onclick = () => apply(pageId(r.url), W.resolveNote(r), "Resolved. Agents will stop raising it.", [done], "Undone. The note is open again.");
+    const redate = btn(isPast ? "Set new date" : "Change date", isPast ? "primary" : null);
+    redate.onclick = () => {
+      const input = el("input"); input.type = "date"; input.min = todayISO();
+      input.value = exp && exp.slice(0, 10) >= todayISO() ? exp.slice(0, 10) : addDays(todayISO(), 2);
+      input.setAttribute("aria-label", "New end date for this note");
+      const save = btn("Save", "primary"), cancel = btn("Cancel");
+      cancel.onclick = () => renderNotes(lastData.notes || []);
+      save.onclick = () => {
+        const plan = W.setNoteExpiry(r, input.value);
+        if (!plan) { toast("Pick today or a later date."); return; }
+        apply(pageId(r.url), plan, "Agents will raise it again until " + fmtDay(input.value) + ".", [save, cancel], "Undone. The note keeps its old date.");
       };
-      acts.append(redate, done, askBtn("Tell me more about this note: \"" + cleanMd(r.Note) + "\". What, if anything, should I do?"));
-      row.appendChild(acts);
-      box.appendChild(row);
+      acts.replaceChildren(input, save, cancel);
+      input.focus();
+    };
+    acts.append(redate, done, ask);
+    row.appendChild(acts);
+    return row;
+  }
+
+  const LOCK_OPEN = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const LOCK_SHUT = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  function renderTodos(rows) {
+    const box = $("todos"); box.replaceChildren();
+    const t = todayISO(), groups = todoGroups(rows, t);
+    if (!groups.length) { box.appendChild(el("div", "empty", "No to-dos. Add one above.")); return; }
+    groups.forEach((g) => {
+      const open = g.rows.filter((r) => !isDone(r)).length;
+      const head = el("div", "list-head"); head.appendChild(el("h3", null, (g.project || "General") + " · " + open));
+      box.appendChild(head);
+      g.rows.forEach((r) => {
+        const done = isDone(r), priv = r.Private === "__YES__" || r.Private === true, id = pageId(r.url);
+        const row = el("div", "row td" + (done ? " done" : ""));
+        const tick = el("label", "td-tick"), cb = el("input"); cb.type = "checkbox"; cb.checked = done;
+        cb.setAttribute("aria-label", "Done: " + r["To-do"]);
+        cb.onchange = () => apply(id, W.todoDone(r, cb.checked), cb.checked ? "Done." : "Back on the list.", [cb], "Undone.");
+        tick.appendChild(cb); row.appendChild(tick);
+        const body = el("div", "td-body"); body.appendChild(el("div", "row-title", cleanMd(r["To-do"])));
+        const meta = el("div", "row-meta"), due = (r["date:Due:start"] || "").slice(0, 10);
+        if (done) meta.appendChild(el("span", "chip plain", "Done today"));
+        else if (due) meta.appendChild(due < t ? el("span", "chip bad", "Overdue · " + fmtDay(due)) : due === t ? el("span", "chip warn", "Due today") : el("span", "chip plain", "Due " + fmtDay(due)));
+        if (meta.children.length) body.appendChild(meta);
+        row.appendChild(body);
+        const lock = el("button", "td-lock" + (priv ? " on" : "")); lock.type = "button";
+        lock.innerHTML = priv ? LOCK_SHUT : LOCK_OPEN;
+        lock.setAttribute("aria-pressed", priv ? "true" : "false");
+        lock.title = priv ? "Private: never in a push, brief or report. Tap to make it visible to the brief." : "Make private";
+        lock.setAttribute("aria-label", lock.title);
+        lock.onclick = () => apply(id, W.todoPrivate(!priv), priv ? "Visible to the morning brief again." : "Private. It won't appear in any push, brief or report.", [lock], "Undone.");
+        row.appendChild(lock);
+        box.appendChild(row);
+      });
     });
   }
+  $("td-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pv = $("td-preview");
+    if (!mcp) { toast("Open this page on claude.ai to add to your hub."); return; }
+    const parsed = parseTodos($("td-text").value, todayISO());
+    if (!parsed) { $("td-text").focus(); return; }
+    const n = parsed.items.length;
+    const q = el("b", null, "Add " + (n === 1 ? "a to-do" : n + " to-dos") + " to " + (parsed.project || "General") + (parsed.due ? ", due " + fmtDay(parsed.due) : "") + "?");
+    const ul = el("ul"); parsed.items.forEach((it) => ul.appendChild(el("li", null, it)));
+    const acts = el("div", "actions"), go = btn(n === 1 ? "Add" : "Add " + n, "primary"), edit = btn("Edit");
+    edit.onclick = () => { pv.hidden = true; $("td-text").focus(); };
+    go.onclick = async () => {
+      const pages = parsed.items.map((it) => ({ properties: W.newTodo(it, parsed.project, parsed.due) }));
+      let ids = [];
+      const res = await call("notion-create-pages", { parent: { type: "data_source_id", data_source_id: dsId("todos") }, pages },
+        n === 1 ? "Added." : n + " to-dos added.", [go, edit],
+        { label: "Undo", run: () => ids.forEach((id, i) => update(id, W.withdrawTodo(parsed.items[i]), i ? null : "Withdrawn.", [])) });
+      ids = createdIds(res);
+      if (res) { pv.hidden = true; $("td-text").value = ""; }
+    };
+    acts.append(go, edit);
+    pv.replaceChildren(q, ul, acts); pv.hidden = false; go.focus();
+  });
 
   function costStats() {
     const runs = (lastData.runs || []).filter((r) => Number(r["Run minutes"]) > 0);
@@ -1093,7 +1631,93 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     listOf(r.Flags).forEach((f) => box.appendChild(el("span", "chip " + (/ice|storm|heavy/i.test(f) ? "bad" : "warn"), f)));
   }
   function wxRange(r) { return (r.Low != null && r.High != null) ? Math.round(r.Low) + "° – " + Math.round(r.High) + "°" : "—"; }
-  function wxCard(r, label, big) {
+  function parseHours(text, dateIso) {
+    const s = String(text || "");
+    if (!s.startsWith("v1;")) return [];
+    const num = (x) => (x === "" || x == null || isNaN(Number(x)) ? null : Number(x));
+    return s.slice(3).split(";").map((e) => e.split("|")).filter((f) => f.length === 8 && /^\d\d$/.test(f[0]))
+      .map((f) => ({ date: dateIso, h: Number(f[0]), temp: num(f[1]), feels: num(f[2]), mm: num(f[3]) || 0,
+        prob: num(f[4]), wind: num(f[5]), gust: num(f[6]), sym: f[7] }))
+      .filter((p) => p.temp != null);
+  }
+  function chartHours(today, tomorrow, todayIso, nowHour) {
+    if (today && !hoursUsable(today.Hours)) today = null;
+    if (tomorrow && !hoursUsable(tomorrow.Hours)) tomorrow = null;
+    const a = today ? parseHours(today.Hours, todayIso).map((p) => Object.assign(p, { past: p.h < nowHour })) : [];
+    const tm = tomorrow ? parseHours(tomorrow.Hours, (tomorrow["date:Date:start"] || "").slice(0, 10)) : [];
+    return a.concat(tm);
+  }
+  function sunHours(sun) {
+    const m = String(sun || "").match(/(\d{1,2}):(\d\d)\D+(\d{1,2}):(\d\d)/);
+    return m ? { up: Number(m[1]) + Number(m[2]) / 60, down: Number(m[3]) + Number(m[4]) / 60 } : null;
+  }
+  function wxGlyph(code) {
+    const c = String(code || ""), night = /_night|_polartwilight/.test(c);
+    if (/thunder/.test(c)) return "⚡";
+    if (/snow/.test(c)) return "❄";
+    if (/rain|sleet/.test(c)) return "☂";
+    if (/fog/.test(c)) return "≡";
+    if (/^cloudy/.test(c)) return "☁";
+    if (/partlycloudy/.test(c)) return night ? "☁" : "⛅";
+    if (/clearsky|fair/.test(c)) return night ? "☾" : "☀";
+    return "·";
+  }
+  function hoursUsable(text) {
+    const s = String(text == null ? "" : text);
+    if (!s.startsWith("v1;")) return false;
+    const entries = s.slice(3).split(";").filter((e) => e !== "");
+    const good = parseHours(s, "").length;
+    return good >= 4 && good >= entries.length * 0.9;
+  }
+  function hourTip(p) {
+    const day = p.date ? new Date(p.date + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }) : "";
+    const f = (x) => (x == null ? "?" : (Math.round(x * 10) / 10).toString().replace("-", "−"));
+    return day + " " + String(p.h).padStart(2, "0") + ":00 · " + f(p.temp) + "°, feels " + f(p.feels) + "° · wind " + f(p.wind) +
+      " m/s, gusts " + f(p.gust) + " · " + f(p.mm) + " mm" + (p.prob != null ? " (" + Math.round(p.prob) + "%)" : "");
+  }
+
+  function wxChart(today, tomorrow) {
+    const t = todayISO();
+    const nowH = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: RUN_TZ }).format(new Date())) || 0;
+    const pts = chartHours(today, tomorrow, t, nowH).filter((p) => !p.past || p.h >= nowH - 3);
+    if (pts.length < 4) return null;
+    const NS = "http://www.w3.org/2000/svg", pw = 22, left = 26, top = 20, base = 104, H = 150, W = left + pts.length * pw;
+    const mk = (n, a, txt) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; return e; };
+    const temps = pts.map((p) => p.temp), lo = Math.min(...temps) - 1, hi = Math.max(...temps) + 1;
+    const y = (v) => top + 4 + (hi - v) / (hi - lo || 1) * (base - top - 26);
+    const svg = mk("svg", { width: W, height: H, role: "img", "aria-label": "Hourly forecast chart" });
+    const sun = { [t]: sunHours(today && today.Sun) }; if (tomorrow) sun[(tomorrow["date:Date:start"] || "").slice(0, 10)] = sunHours(tomorrow.Sun);
+    const tip = el("div", "wx-tip"); tip.textContent = "Tap an hour for feels like and wind.";
+    let sel = null;
+    const L = ["bg", "bars", "line", "text", "hit"].reduce((o, k) => { o[k] = mk("g", {}); svg.appendChild(o[k]); return o; }, {});
+    pts.forEach((p, i) => {
+      const x = left + i * pw, s = sun[p.date], night = s ? (p.h + 0.5 < s.up || p.h + 0.5 > s.down) : false;
+      if (night) L.bg.appendChild(mk("rect", { x, y: top - 8, width: pw, height: base - top + 8, fill: "var(--ink)", opacity: 0.06 }));
+      if (p.mm > 0) { const bh = Math.min(40, Math.max(2, p.mm * 30)); L.bars.appendChild(mk("rect", { x: x + 4, y: base - bh, width: pw - 8, height: bh, fill: "var(--sky-snow)", opacity: p.past ? 0.4 : 1 })); }
+      if (p.h % 3 === 0) {
+        L.text.appendChild(mk("text", { x: x + pw / 2, y: top - 2, "text-anchor": "middle", class: "sym" }, wxGlyph(p.sym)));
+        L.text.appendChild(mk("text", { x: x + pw / 2, y: base + 14, "text-anchor": "middle" }, String(p.h).padStart(2, "0")));
+        L.text.appendChild(mk("text", { x: x + pw / 2, y: base + 30, "text-anchor": "middle" }, p.wind == null ? "" : String(Math.round(p.wind))));
+        L.text.appendChild(mk("text", { x: x + pw / 2, y: y(p.temp) - 6, "text-anchor": "middle", class: "tl" }, Math.round(p.temp).toString().replace("-", "−") + "°"));
+      }
+      if (i > 0 && p.h === 0) {
+        L.text.appendChild(mk("line", { x1: x, x2: x, y1: top - 8, y2: base + 34, stroke: "var(--ink)", "stroke-dasharray": "2 2" }));
+        L.text.appendChild(mk("text", { x: x + 3, y: H - 2, class: "day" }, "Tomorrow"));
+      }
+      const hit = mk("rect", { x, y: top - 8, width: pw, height: base - top + 42, fill: "transparent", class: "hr" });
+      hit.addEventListener("click", () => { if (sel) sel.setAttribute("stroke", "none"); sel = hit; hit.setAttribute("stroke", "var(--accent)"); hit.setAttribute("stroke-width", "2"); tip.textContent = hourTip(p); });
+      L.hit.appendChild(hit);
+    });
+    L.text.appendChild(mk("text", { x: 0, y: base + 30 }, "m/s"));
+    L.text.appendChild(mk("text", { x: 0, y: H - 2, class: "day" }, pts[0].date === t ? "Today" : "Tomorrow"));
+    const line = pts.map((p, i) => (left + i * pw + pw / 2) + "," + y(p.temp)).join(" ");
+    L.line.appendChild(mk("polyline", { points: line, fill: "none", stroke: "var(--bad)", "stroke-width": 2 }));
+    const box = el("div", "wx-chart"); box.appendChild(svg);
+    const wrap = el("div"); wrap.appendChild(box); wrap.appendChild(tip);
+    return wrap;
+  }
+
+  function wxCard(r, label, big, chart) {
     const c = el("article", "wx-card" + (big ? "" : " wx-mini"));
     const sky = skyFrom(r);
     if (sky) { c.dataset.sky = sky; c.title = "Sky: " + sky + " (from this forecast)"; }
@@ -1111,7 +1735,8 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       String(r.Outfit).split(",").map((x) => x.trim()).filter(Boolean).forEach((x) => wear.appendChild(el("span", "chip plain", x)));
       c.appendChild(wear);
     }
-    if (big && r.Periods) {
+    if (chart) c.appendChild(chart);
+    else if (big && r.Periods) {
       const per = el("div", "wx-periods");
       String(r.Periods).split(";").map((x) => x.trim()).filter(Boolean).forEach((x) => {
         const m = x.match(/^(\w+)\s+(.*)$/); const d = el("div"); d.appendChild(el("strong", null, m ? m[1] : x)); if (m) d.appendChild(document.createTextNode(m[2])); per.appendChild(d);
@@ -1134,7 +1759,10 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     $("wx-note").textContent = upd ? "yr.no forecast issued " + issuedLabel(upd, t) : "From yr.no (MET Norway)";
     if (!main) box.appendChild(el("div", "state", weatherEmptyText(t)));
     const grid = el("div", "wx"), side = el("div", "wx-side");
-    if (main) grid.appendChild(wxCard(main, main === today ? "Today" : "Tomorrow", true));
+    let chart = null;
+    try { chart = main ? wxChart(main === today ? today : null, tomorrow) : null; } catch (e) { chart = null; }
+
+    if (main) grid.appendChild(wxCard(main, main === today ? "Today" : "Tomorrow", true, chart));
     if (today && tomorrow) side.appendChild(wxCard(tomorrow, "Tomorrow", false));
     const tg = side;
     [...new Set(trips.map((r) => r.Place))].forEach((p) => {
@@ -1192,7 +1820,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 
   const OTHER_NOTE = "Approving means you do this yourself. No agent carries it out.";
   function gmailSearchOf(details) {
-    const text = String(details || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\\([_~*])/g, "$1");
+    const text = String(details || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
     const m = text.match(/Search to paste in Gmail:\s*(.+?)\.\s+Then\b/i) || text.match(/\bsearch:\s*(in:[^;]+)/i);
     return m ? m[1].trim() : "";
   }
@@ -1277,7 +1905,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     rows = rows.filter((r) => {
       const d = (r["date:Valid until:start"] || "").slice(0, 10);
       if (!d || d < t || d > end) return false;
-      if (/^(done|sorted|cancelled)/i.test(r.Value || "") || /^(done|not relevant):/i.test(r.Fact || "")) return false;
+      if (W.factIsDone(r) || /^(done|not relevant):/i.test(r.Fact || "")) return false;
       if (r.Fact === "Current location") return false;
       return true;
     });
@@ -1534,10 +2162,10 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     $("kind-fact").setAttribute("aria-pressed", k === "fact" ? "true" : "false");
     $("kind-note").setAttribute("aria-pressed", k === "note" ? "true" : "false");
     $("add-topic").hidden = k !== "fact";
-    $("add-text").placeholder = k === "fact" ? "Lisbon hotel booked" : "Renew passport before March";
+    $("add-text").placeholder = k === "fact" ? "Lisbon hotel booked" : "Away 14 to 20 Dec: keep briefs short";
     $("add-hint").textContent = k === "fact"
       ? "A fact is something that's true now; agents won't flag it again. The topic is guessed from your words; the date is when it stops mattering (60 days if blank)."
-      : "A reminder goes to every agent as an open note until you resolve it. The date is when it stops mattering.";
+      : "A note gives every agent context until its date (30 days if blank). Something you need to do goes in To-dos.";
   }
   const TOPIC_WORDS = [
     ["Trip", /\b(trips?|flights?|fly|flying|hotel|stay|airbnb|booked|booking|visa|passport|airport|train|travel|boarding|check-?in)\b/i],
@@ -1563,7 +2191,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
     if (k === "fact") {
       res = await create("facts", W.newFact(text, TOPICS.includes(topic) ? topic : "Personal", date), "Added to Facts. Agents will treat it as true.", btns, { label: "Undo", run: () => withdrawFact(newId) && toast("Withdrawn. Agents will ignore it.") });
     } else {
-      res = await create("notes", W.newNote(text, date), "Reminder added for all agents.", btns, { label: "Undo", run: () => newId && update(newId, W.withdrawNote(), "Withdrawn.", []) });
+      res = await create("notes", W.newNote(text, date), "Note added for all agents.", btns, { label: "Undo", run: () => newId && update(newId, W.withdrawNote(), "Withdrawn.", []) });
     }
     newId = createdId(res);
     return res;
@@ -1786,7 +2414,7 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       now.forEach((r, i) => parts.push((i + 1) + ". " + cleanMd(r.Item) + (r.Why ? ". " + cleanMd(r.Why) : "") + "."));
     } else parts.push("Nothing is ranked for today.");
     const facts = (lastData.facts || []).filter((r) => { const d = (r["date:Valid until:start"] || "").slice(0, 10);
-      return d && d >= t && d <= soon && !/^(done|sorted|cancelled)/i.test(r.Value || "") && !/^done:/i.test(r.Fact || "") && r.Fact !== "Current location"; });
+      return d && d >= t && d <= soon && !W.factIsDone(r) && !/^done:/i.test(r.Fact || "") && r.Fact !== "Current location"; });
     if (facts.length) parts.push("Coming up in the next two days: " + facts.slice(0, 4).map((r) => cleanMd(r.Fact)).join("; ") + ".");
     const owe = (lastData.promises || []).filter((r) => r.Direction === "I owe" && r["date:Due:start"] && r["date:Due:start"].slice(0, 10) <= t);
     const owed = (lastData.promises || []).filter((r) => r.Direction === "They owe" && r["date:Due:start"] && r["date:Due:start"].slice(0, 10) < t);
@@ -1832,11 +2460,14 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 
   function start() {
     query("now", 10, renderNow, ["now"]);
+    try { loadAgenda(); } catch (_) {  }
+    try { loadHeld(); } catch (_) {  }
     query("weather", 40, renderWeather, ["weather"]);
     query("proposed", 50, renderProposed, ["proposed"]);
     query("mine", 50, renderMine, []);
     query("promises", 100, renderPromises, ["promises"]);
     query("notes", 100, renderNotes, ["notes"]);
+    query("todos", 100, renderTodos, ["todos"]);
     query("value", 100, renderValue, ["value"]);
     query("facts", 100, renderSoon, ["soon"]);
     query("runs", 100, (rows) => { renderRuns(rows); if (lastData.now) renderNow(lastData.now); if (lastData.notes) renderNotes(lastData.notes); }, ["agents-problems", "rate"]);
@@ -1846,11 +2477,16 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 
   $("refresh").onclick = async () => {
     if (!mcp) return;
-    try { await mcp.invalidate(SERVER, "notion-query-data-sources"); toast("Refreshing from Notion"); } catch (_) { toast("Couldn't refresh. Reload the page."); }
+    try { await mcp.invalidate(SERVER, "notion-query-data-sources"); mcp.invalidate(CAL, "list_events").catch(() => {}); toast("Refreshing from Notion and your calendar"); } catch (_) { toast("Couldn't refresh. Reload the page."); }
   };
 
   const all = ["now", "weather", "value", "proposed", "promises", "notes", "rate", "soon", "agents"];
   const T = todayISO(), D = (n) => addDays(T, n);
+  const demoHours = (lo, hi, wetFrom, wetMm, sym) => "v1;" + Array.from({ length: 24 }, (_, h) => {
+    const t = lo + (hi - lo) * Math.max(0, Math.sin(Math.PI * (h - 7) / 12));
+    const wet = h >= wetFrom ? wetMm : 0, s = wet ? sym : (h < 8 || h > 16 ? "cloudy" : "partlycloudy_day");
+    return [String(h).padStart(2, "0"), t.toFixed(1), (t - 4).toFixed(1), wet, wet ? 80 : 10, 3.5, 7.2, s].join("|");
+  }).join(";");
   let seq = 0;
   const id = () => "https://www.notion.so/demo-" + (++seq).toString(16).padStart(32, "0");
   const row = (o) => Object.assign({ url: id() }, o);
@@ -1882,10 +2518,20 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       row({ Commitment: "Refund for the cancelled train ticket", Direction: "They owe", Who: "Rail Europe", Status: "Open", "date:Due:start": D(5), Thread: "#thread" })
     ],
     notes: [
+      row({ Note: "Pick one of the two quotes for the bathroom repair", Kind: "Decision", Subject: "Bathroom repair", "From agent": "Paperwork", For: ["All"], Status: "Open", "date:Date:start": D(-8), "date:Expires:start": D(-1) }),
+      row({ Note: "Conflict: dentist runs into the team weekly", Kind: "Clash", Subject: "Dentist; Team weekly", "From agent": "Week ahead", For: ["All"], Status: "Open", "date:Date:start": D(-2), "date:Expires:start": T }),
       row({ Note: "Book the dentist check-up", "From agent": "Alex", For: ["All"], Status: "Open", "date:Date:start": D(-20), "date:Expires:start": D(-1) }),
       row({ Note: "Lisbon trip 4–9 Dec: keep briefs short that week", "From agent": "Travel watch", For: ["All"], Status: "Open", "date:Date:start": D(-3), "date:Expires:start": D(22) }),
-      row({ Note: "Bank asked for an updated proof of address", "From agent": "Paperwork", For: ["Morning brief", "Week ahead"], Status: "Open", "date:Date:start": D(-5), "date:Expires:start": D(12) }),
+      row({ Note: "Bank asked for an updated proof of address", Kind: "Decision", Subject: "Proof of address", "From agent": "Paperwork", For: ["Morning brief", "Week ahead"], Status: "Open", "date:Date:start": D(-5), "date:Expires:start": D(12) }),
       row({ Note: "Plumber visiting Thursday morning: keep 08:00–12:00 free", "From agent": "Alex", For: ["Morning brief"], Status: "Open", "date:Date:start": D(-1), "date:Expires:start": D(2) })
+    ],
+    todos: [
+      row({ "To-do": "Renew the library card", Done: "__NO__", Private: "__NO__", "date:Due:start": T, "date:Added:start": D(-4) }),
+      row({ "To-do": "Book the boiler service", Done: "__NO__", Private: "__YES__", "date:Due:start": D(4), "date:Added:start": D(-2) }),
+      row({ "To-do": "Buy AA batteries", Done: "__YES__", Private: "__NO__", "date:Done on:start": T, "date:Added:start": D(-6) }),
+      row({ "To-do": "Gather receipts for the tax return", Project: "Tax return", Done: "__NO__", Private: "__NO__", "date:Due:start": D(-2), "date:Added:start": D(-9) }),
+      row({ "To-do": "Check the filing deadline", Project: "Tax return", Done: "__NO__", Private: "__YES__", "date:Added:start": D(-9) }),
+      row({ "To-do": "Measure the bedroom for the wardrobe", Project: "Flat move", Done: "__NO__", Private: "__NO__", "date:Added:start": D(-1) })
     ],
     value: [
       row({ Win: "Caught the passport validity rule before booking Lisbon", Kind: "Deadline caught", Agent: "Paperwork", "Minutes saved": 15, "Used?": "Used it", "date:Date:start": D(-2), Link: "#" }),
@@ -1896,8 +2542,8 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
       row({ Win: "Ready reply for the landlord's repair question", Kind: "Time saved", Agent: "Morning brief", "Minutes saved": 5, "date:Date:start": T, Link: "#" })
     ],
     weather: [
-      row({ Day: "Berlin today", Place: "Berlin", Kind: "Today", "date:Date:start": T, Low: 1, High: 4, Feels: -3, Summary: "1° to 4°, feels like -3°; rain likely from 15:00 (80%, 2.4 mm)", Outfit: "Warm coat, Sweater, Hat, Gloves, Umbrella or waterproof, Shoes with good grip", Flags: ["Ice risk"], Periods: "Morning 1° (feels -3°), rain 10%; Midday 3° (feels 0°), rain 20%; Afternoon 4° (feels 1°), rain 80%; Evening 2° (feels -2°), rain 70%", Sun: "07:41–16:04", Yr: "#yr", "date:Updated:start": new Date().toISOString() }),
-      row({ Day: "Berlin tomorrow", Place: "Berlin", Kind: "Tomorrow", "date:Date:start": D(1), Low: 2, High: 6, Feels: 0, Summary: "2° to 6°, feels like 0°; dry", Outfit: "Warm coat, Sweater, Hat, Gloves", Flags: [], Yr: "#yr" }),
+      row({ Day: "Berlin today", Place: "Berlin", Kind: "Today", "date:Date:start": T, Low: 1, High: 4, Feels: -3, Summary: "1° to 4°, feels like -3°; rain likely from 15:00 (80%, 2.4 mm)", Outfit: "Warm coat, Sweater, Hat, Gloves, Umbrella or waterproof, Shoes with good grip", Flags: ["Ice risk"], Periods: "Morning 1° (feels -3°), rain 10%; Midday 3° (feels 0°), rain 20%; Afternoon 4° (feels 1°), rain 80%; Evening 2° (feels -2°), rain 70%", Sun: "07:41–16:04", Hours: demoHours(1, 4, 15, 0.6, "lightrain"), Yr: "#yr", "date:Updated:start": new Date().toISOString() }),
+      row({ Day: "Berlin tomorrow", Place: "Berlin", Kind: "Tomorrow", "date:Date:start": D(1), Low: 2, High: 6, Feels: 0, Summary: "2° to 6°, feels like 0°; dry", Outfit: "Warm coat, Sweater, Hat, Gloves", Flags: [], Sun: "07:42–16:04", Hours: demoHours(2, 6, 24, 0, "cloudy"), Yr: "#yr" }),
       row({ Day: "Lisbon day 1", Place: "Lisbon", Kind: "Trip", "date:Date:start": D(17), Low: 12, High: 17, Summary: "Outlook (less precise): 12° to 17°; mostly dry", Outfit: "Light jacket, Long sleeves", Flags: [] }),
       row({ Day: "Lisbon day 2", Place: "Lisbon", Kind: "Trip", "date:Date:start": D(18), Low: 13, High: 18, Summary: "Outlook (less precise): 13° to 18°; rain likely (6.2 mm)", Outfit: "Light jacket, Long sleeves, Umbrella or waterproof", Flags: [] })
     ],
@@ -1920,10 +2566,36 @@ button.tl-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 
   const watchers = [];
   const emit = (key) => watchers.filter((w) => w.key === key).forEach((w) =>
     setTimeout(() => w.handler({ type: "data", result: { payload: { results: (DATA[key] || []).map((r) => Object.assign({}, r)) }, cache: { storedAt: Date.now() } } }), 120));
+  const at = (d, h, m) => D(d) + "T" + String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":00+01:00";
+  const ev = (id, summary, d, h1, m1, h2, m2, extra) => Object.assign({ id, summary, status: "confirmed", htmlLink: "https://calendar.google.com/calendar/",
+    start: { dateTime: at(d, h1, m1) }, end: { dateTime: at(d, h2, m2) } }, extra || {});
+  const guests = (n, mine) => [{ email: "you@example.com", self: true, responseStatus: mine }].concat(Array.from({ length: n }, (_, i) => ({ email: "guest" + i + "@example.com", responseStatus: "accepted" })));
+  const CALENDAR = { timeZone: "Europe/Berlin", events: [
+    ev("d1", "Dentist", 0, 9, 30, 10, 15),
+    ev("d2", "Team weekly", 0, 10, 0, 11, 0, { attendees: guests(4, "accepted"), conferenceUrl: "https://meet.example.com/demo" }),
+    ev("d3", "Gym", 1, 7, 30, 8, 30),
+    { id: "d4", summary: "Moving day", status: "confirmed", start: { date: D(2) }, end: { date: D(3) } },
+    ev("d5", "Book club", 3, 19, 0, 20, 30, { attendees: guests(6, "needsAction") }),
+    ev("d6", "Coffee with Sam", 5, 16, 0, 17, 0, { attendees: guests(1, "tentative") })
+  ] };
+  let calWatch = null;
   mcp = {
-    watchTool(server, tool, input, handler) { const key = KEY_BY_VIEW[input.data.view_url]; watchers.push({ key, handler }); emit(key); },
+    watchTool(server, tool, input, handler) {
+      if (tool === "search_threads") {
+        const subj = "Updated invitation from an unknown sender: Neighbourhood meeting @ Thu Dec 17, 2026 6pm - 7pm (GMT+1) (you@example.com)";
+        setTimeout(() => handler({ type: "data", result: { payload: { threads: [{ id: "1a2661f1bc7e1d44", messages: [{ id: "1a2661f1bc7e1d44", threadId: "1a2661f1bc7e1d44", sender: "residents.board@example.org", subject: subj }] }] }, cache: { storedAt: Date.now() } } }), 150);
+        return;
+      }
+      if (tool === "list_events") { calWatch = handler; setTimeout(() => handler({ type: "data", result: { payload: CALENDAR, cache: { storedAt: Date.now() } } }), 120); return; }
+      const key = KEY_BY_VIEW[input.data.view_url]; watchers.push({ key, handler }); emit(key); },
     async callTool(server, tool, input) {
       await new Promise((r) => setTimeout(r, 250));
+      if (tool === "respond_to_event") {
+        const e = CALENDAR.events.find((x) => x.id === input.eventId), me = e && (e.attendees || []).find((a) => a.self);
+        if (me) me.responseStatus = input.responseStatus;
+        if (calWatch) setTimeout(() => calWatch({ type: "data", result: { payload: CALENDAR, cache: { storedAt: Date.now() } } }), 120);
+        return { payload: { ok: true } };
+      }
       if (tool === "notion-update-page") {
         for (const key of Object.keys(DATA)) {
           const r = DATA[key].find((x) => pageId(x.url) === input.page_id);
