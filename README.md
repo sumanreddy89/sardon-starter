@@ -1,5 +1,9 @@
 # Sardon Steadfast starter
 
+![Cover: the word Sardon beside a Home page showing a Needs you row, three ranked items with their buttons, and an agenda with an invite to answer](docs/images/01-cover.png)
+
+*Scheduled Claude agents that run your admin and report to one page.* Invented data, from the [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html).
+
 > **An agent saying "done" is a claim. This kit treats it as one.**
 
 Most agent setups take the agent's word for it: the run says "done", the log says "done", and that's the record. Here an agent's report is only its claim. Three things stand between the claim and what counts:
@@ -15,6 +19,10 @@ The agents in this kit (Commitments, Inbox tidy and Weather) are the worked exam
 Status: [`v0.5`](../../releases/tag/v0.5), released 11 Dec 2026. This kit is a small, tested part of a fuller system one person runs every day (the "full build"). Where the two differ, this README says so. **Checked from a clean clone and read cold by an agent with no context. Not yet run end to end on a second account.**
 
 ## What the check looks like
+
+![The Agents tab: this week's runs, each tagged Verified, Not verified or Couldn't check, and a last-7-days grid of every agent's runs](docs/images/04-every-run-checked.png)
+
+*Each run is marked Verified, Not verified or Couldn't check from its own transcript.* Invented data, from the [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html).
 
 Three runs from the invented week in [`tests/sample`](tests/sample/make_session.py), checked at 10 Dec 2026 12:00, each with the evidence that decided it:
 
@@ -82,6 +90,22 @@ Only the newest Weather run can be checked. Each run updates the next day's Weat
 To keep the gap visible, the full build keeps a miss log: every failure found by the owner or by Claude, and whether the check caught it. **In the 28 days to 11 Dec 2026, 6 failures were found and the check caught 3.** Of the 3 it missed, one was outside the hub (a page whose picture contradicted the forecast), one was an agent with no checks (Commitments), and one was caught only when old runs were replayed, because the evidence it needed was added later that day. The miss rate is reported in the full build's weekly review.
 
 The check has also failed itself. On its first scheduled morning it crashed on a formatting quirk in Notion's replies and graded nothing; it was fixed the same day, and one broken check now gives "Couldn't check" for that check only instead of stopping the run.
+
+## What it looks like
+
+Screenshots of the [demo Home page](https://sumanreddy89.github.io/sardon-starter/home/demo.html): the full build's page with an invented person's week. The kit doesn't install a Home page; you use your Notion hub directly.
+
+![The Today tab: today's and tomorrow's weather with what to wear, an hourly chart, approvals waiting with Approve and Decline, and a to-do list](docs/images/02-morning-page.png)
+
+*One page each morning: weather, approvals and your own to-dos.* Invented data, from the [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html).
+
+![Decisions and clashes raised by agents, one past its date, each with buttons to set a new date, resolve or ask](docs/images/03-needs-your-decision.png)
+
+*Agents raise decisions and clashes; nothing happens until you choose.* Invented data, from the [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html).
+
+![What your agents earned: 4 wins used this month, estimated time saved, money saved from cancellations you confirmed, and wins waiting for Used it or Didn't need it](docs/images/05-what-agents-earned.png)
+
+*Only wins you confirm you used count.* Invented data, from the [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html).
 
 ## Start here
 
