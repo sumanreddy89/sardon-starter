@@ -2,7 +2,9 @@
 
 ![Cover: the word Sardon beside a Home page showing a Needs you row, three ranked items with their buttons, and an agenda with an invite to answer](docs/images/01-cover.png)
 
-*Scheduled Claude agents that run your admin and report to one page.* Invented data, from the [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html).
+*Scheduled Claude agents that run your admin and report to one page.*
+
+Screenshots are from the full build's [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html), with invented data. The kit sets up three agents and the check, and you read results in your Notion hub.
 
 > **An agent saying "done" is a claim. This kit treats it as one.**
 
@@ -22,7 +24,7 @@ Status: [`v0.5`](../../releases/tag/v0.5), released 11 Dec 2026. This kit is a s
 
 ![The Agents tab: this week's runs, each tagged Verified, Not verified or Couldn't check, and a last-7-days grid of every agent's runs](docs/images/04-every-run-checked.png)
 
-*Each run is marked Verified, Not verified or Couldn't check from its own transcript.* Invented data, from the [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html).
+*Each run is marked Verified, Not verified or Couldn't check by a script that didn't do the work.* Invented data, from the full build's [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html).
 
 Three runs from the invented week in [`tests/sample`](tests/sample/make_session.py), checked at 10 Dec 2026 12:00, each with the evidence that decided it:
 
@@ -93,7 +95,7 @@ The check has also failed itself. On its first scheduled morning it crashed on a
 
 ## What it looks like
 
-Screenshots of the [demo Home page](https://sumanreddy89.github.io/sardon-starter/home/demo.html): the full build's page with an invented person's week. The kit doesn't install a Home page; you use your Notion hub directly.
+Screenshots are from the full build's [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html), with invented data. The kit sets up three agents and the check, and you read results in your Notion hub.
 
 ![The Today tab: today's and tomorrow's weather with what to wear, an hourly chart, approvals waiting with Approve and Decline, and a to-do list](docs/images/02-morning-page.png)
 
