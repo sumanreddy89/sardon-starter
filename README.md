@@ -14,6 +14,28 @@ The agents in this kit (Commitments, Inbox tidy and Weather) are the worked exam
 
 Status: [`v0.5`](../../releases/tag/v0.5), released 11 Dec 2026. This kit is a small, tested part of a fuller system one person runs every day (the "full build"). Where the two differ, this README says so. **Checked from a clean clone and read cold by an agent with no context. Not yet run end to end on a second account.**
 
+## What the check looks like
+
+Three runs from the invented week in [`tests/sample`](tests/sample/make_session.py), checked at 10 Dec 2026 12:00, each with the evidence that decided it:
+
+| Run | Agent's Result | Check | What decided it |
+|---|---|---|---|
+| Inbox tidy, Sun 6 Dec | Done | **Verified** · independent | Its Summary says "2 still waiting". Proposed actions has exactly 2 Inbox tidy rows proposed before 6 Dec and not declined, expired or done: one still Proposed, one you Approved. Those statuses are your marks, not the agent's, so the Check reason reads "independent". |
+| Weather, Wed 9 Dec | Done | **Not verified** | "Summary temperature(s) 12° not in the rows this run wrote": the log line gives a high of 12°, and no row the run wrote has it. |
+| Weather, Tue 8 Dec | Done | **Couldn't check** | "Weather row for 9 Dec was rewritten after this run": the next morning's run replaced the row this one is checked against. Never counted as a pass. |
+
+Across the whole invented week, 6 of the 15 runs are Couldn't check, all of them older Weather runs: each Weather run rewrites the next day's row, so only the newest Weather run can be checked. That is a limit of what Weather leaves behind, not a failed check.
+
+The agent said Done all three times. For a Verified run the checker writes only what the pass rests on ("independent"); the counts above are the sample's rows.
+
+### Try the checker without connecting anything
+
+```
+python3 tools/try_check.py
+```
+
+It builds the invented week from `tests/sample`, runs the same two steps the real check runs ([`transcript_evidence.py`](tools/transcript_evidence.py), then [`verify_done.py`](tools/verify_done.py)), and prints the three runs above with their reasons, then the count for the week (`--all` prints every run). No Claude account, Notion or Gmail: only Python 3 and git. Right after cloning it takes about a quarter of a second (measured on a clean clone, Python 3.9).
+
 ## How it runs and what it can see
 
 - **It runs on your Claude plan.** The agents are scheduled tasks (routines) in Claude's cloud. You need a paid plan that includes them, and their runs count against the same usage limits as your own chats ([What it costs](#what-it-costs)). There's no API key and nothing to host: no server and no database. You do need a GitHub fork of this repo, plus Python 3 and git on your computer for setup and for running the check.
@@ -41,9 +63,9 @@ What each agent is checked on:
 
 | Agent | Checks | Rests on |
 |---|---|---|
-| **Weather** | A row for today and tomorrow, written by this run; every temperature in its log line appears in those rows | Own rows only |
 | **Inbox tidy** | "N still waiting" matches its proposals that are still open (not declined, expired or done); no proposal you approved a week or more ago is still undone | Independent (your approvals) |
 | **Commitments** | Only that it ran and logged a row. No content check yet: a promise it wrongly leaves open is not caught (see below) | Presence only |
+| **Weather** | A row for today and tomorrow, written by this run; every temperature in its log line appears in those rows | Own rows only |
 
 ## What Verified does not mean
 
