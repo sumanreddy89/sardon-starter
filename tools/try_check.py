@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Try the checker without connecting anything: python3 tools/try_check.py
+
+Builds the invented week in tests/sample (no Claude account, Notion or Gmail), runs the same two
+steps CHECK_PROMPT.md runs on a real hub (tools/transcript_evidence.py, then tools/verify_done.py),
+and prints one run of each verdict with the reason that decided it, then the count for the week.
+Add --all to print every run. Nothing is written outside a temporary folder.
+"""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AT = "2026-12-10T12:00:00+01:00"  # the invented week is checked at 10 Dec 2026 12:00 Europe/Berlin
+EXAMPLES = [("Verified", "Inbox tidy", "2026-12-06"),
+            ("Not verified", "Weather", "2026-12-09"),
+            ("Couldn't check", "Weather", "2026-12-08")]
+
+
+def run(*args):
+    return subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+
+
+def verdicts():
+    with tempfile.TemporaryDirectory() as d:
+        session, ev = Path(d) / "session.jsonl", Path(d) / "evidence"
+        run("tests/sample/make_session.py", session)
+        run("tools/transcript_evidence.py", ev, "--transcript", session)
+        return json.loads(run("tools/verify_done.py", ev, "--days", "7", "--at", AT, "--json"))
+
+
+def passed(agent):
+    """The checks a Verified run of this agent passed, as hub/done_when.json words them."""
+    spec = json.loads((ROOT / "hub" / "done_when.json").read_text())
+    return [c["check"] for c in spec["shared"] + spec["agents"][agent]["checks"]]
+
+
+def line(v):
+    return f"{v['verdict']:<15} {v['agent']:<12} {v['date']}  {v['check_reason']}"
+
+
+def main(argv):
+    vs = verdicts()
+    by = {(v["verdict"], v["agent"], v["date"]): v for v in vs}
+    print("The invented week, checked at 10 Dec 2026 12:00 (tests/sample):\n")
+    for key in EXAMPLES:
+        v = by[key]
+        print(line(v))
+        if v["verdict"] == "Verified":
+            for c in passed(v["agent"]):
+                print(f"{'':<15} passed: {c}")
+    counts = {}
+    for v in vs:
+        counts[v["verdict"]] = counts.get(v["verdict"], 0) + 1
+    print(f"\n{len(vs)} runs: " + ", ".join(f"{counts.get(k, 0)} {k}" for k, _, _ in EXAMPLES))
+    if "--all" in argv:
+        print()
+        for v in vs:
+            print(line(v))
+    else:
+        print("Every run: python3 tools/try_check.py --all")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
