@@ -32,7 +32,7 @@ The agent said Done all three times. For a Verified run the checker writes only 
 python3 tools/try_check.py
 ```
 
-It builds the invented week from `tests/sample`, runs the same two steps the real check runs ([`transcript_evidence.py`](tools/transcript_evidence.py), then [`verify_done.py`](tools/verify_done.py)), and prints the three runs above with their reasons, then the count for the week (`--all` prints every run). No Claude account, Notion or Gmail: only Python 3 and git. On a clean clone it takes TIMING.
+It builds the invented week from `tests/sample`, runs the same two steps the real check runs ([`transcript_evidence.py`](tools/transcript_evidence.py), then [`verify_done.py`](tools/verify_done.py)), and prints the three runs above with their reasons, then the count for the week (`--all` prints every run). No Claude account, Notion or Gmail: only Python 3 and git. Right after cloning it takes about a quarter of a second (measured on a clean clone, Python 3.9).
 
 ## How it runs and what it can see
 
