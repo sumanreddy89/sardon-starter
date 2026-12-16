@@ -28,6 +28,12 @@ class TryCheck(unittest.TestCase):
         self.assertEqual(len(re.findall(r'\| "([^"]+)": ', example)), 2)
         self.assertIn("independent", self.out)
 
+    def test_couldnt_check_is_explained(self):
+        m = re.search(r"(\d+) runs: (\d+) Verified, (\d+) Not verified, (\d+) Couldn't check", self.out)
+        self.assertIn(f"All {m[4]} Couldn't check are older Weather runs", self.out)
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn(f"{m[4]} of the {m[1]} runs are Couldn't check, all of them older Weather runs", readme)
+
 
 if __name__ == "__main__":
     unittest.main()

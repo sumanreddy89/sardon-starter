@@ -55,6 +55,10 @@ def main(argv):
     for v in vs:
         counts[v["verdict"]] = counts.get(v["verdict"], 0) + 1
     print(f"\n{len(vs)} runs: " + ", ".join(f"{counts.get(k, 0)} {k}" for k, _, _ in EXAMPLES))
+    rewritten = [v for v in vs if v["verdict"] == "Couldn't check" and "rewritten after this run" in v["check_reason"]]
+    if rewritten and len(rewritten) == counts.get("Couldn't check"):
+        print(f"All {len(rewritten)} Couldn't check are older Weather runs: each run rewrites the next day's row, "
+              "so only the newest Weather run can be checked.")
     if "--all" in argv:
         print()
         for v in vs:

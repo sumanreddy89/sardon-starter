@@ -24,6 +24,8 @@ Three runs from the invented week in [`tests/sample`](tests/sample/make_session.
 | Weather, Wed 9 Dec | Done | **Not verified** | "Summary temperature(s) 12° not in the rows this run wrote": the log line gives a high of 12°, and no row the run wrote has it. |
 | Weather, Tue 8 Dec | Done | **Couldn't check** | "Weather row for 9 Dec was rewritten after this run": the next morning's run replaced the row this one is checked against. Never counted as a pass. |
 
+Across the whole invented week, 6 of the 15 runs are Couldn't check, all of them older Weather runs: each Weather run rewrites the next day's row, so only the newest Weather run can be checked. That is a limit of what Weather leaves behind, not a failed check.
+
 The agent said Done all three times. For a Verified run the checker writes only what the pass rests on ("independent"); the counts above are the sample's rows.
 
 ### Try the checker without connecting anything
