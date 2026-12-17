@@ -97,19 +97,29 @@ Not sure yet? Download `home/demo.html` and open it in a browser. It's the full 
 ### What you need
 
 - A paid Claude plan that includes scheduled tasks (see [What it costs](#what-it-costs)), with Claude Code.
-- Notion and Gmail connected at claude.ai → Settings → Connectors.
-- A GitHub fork of this repo, with the Claude GitHub app allowed to read it.
+- Notion connected at claude.ai → Settings → Connectors. Gmail only for stage 2.
+- A GitHub fork of this repo, with the Claude GitHub app allowed to read it (the Weather agent runs a script from it).
 - Python 3 and git on your computer (setup runs the kit's tests).
 - Time: not yet measured. Nobody has run setup end to end on a second account, so there is no honest figure yet.
 
-Before you connect Gmail, read [where your data goes and what it can reach](#how-it-runs-and-what-it-can-see) and [what the gate does not stop](#what-the-gate-does-not-stop). Both are further down so the setup path stays short, not because they matter less.
+Before stage 2 connects Gmail, read [where your data goes and what it can reach](#how-it-runs-and-what-it-can-see) and [what the gate does not stop](#what-the-gate-does-not-stop). Both are further down so the setup path stays short, not because they matter less.
 
 ### Set it up
 
-1. Fork this repo and clone your fork.
-2. Open Claude Code in the clone.
-3. Paste the prompt from [SETUP_PROMPT.md](starter/SETUP_PROMPT.md). It creates your hub ([HUB_SCHEMA.md](starter/HUB_SCHEMA.md), [HUB_PAGE.md](starter/HUB_PAGE.md)), writes your Config, creates the routines and test-runs them, asking before each step.
-4. Protect your fork's `main` branch: Settings > Branches > add a classic branch protection rule for `main`. Tick "Require a pull request before merging", untick "Require approvals" (you're the only reviewer), and tick "Do not allow bypassing the above settings". This stops direct pushes; see [Safety](#safety) for what it doesn't stop.
+Setup comes in two stages, so you see one checked result before you connect your email.
+
+**Stage 1: Weather and your first check (Notion only).**
+
+1. Try the checker: `python3 tools/try_check.py` ([above](#try-the-checker-without-connecting-anything)).
+2. Fork this repo, clone your fork and open Claude Code in the clone.
+3. Paste the stage 1 prompt from [SETUP_PROMPT.md](starter/SETUP_PROMPT.md). It creates your hub with the four tables Weather needs ([HUB_SCHEMA.md](starter/HUB_SCHEMA.md), [HUB_PAGE.md](starter/HUB_PAGE.md)), writes your Config and creates the Weather routine, asking before each step.
+4. Before Weather's first run, protect your fork's `main` branch, because Weather has your fork attached and can reach GitHub as you. Settings > Branches > add a classic branch protection rule for `main`. Tick "Require a pull request before merging", untick "Require approvals" (you're the only reviewer), and tick "Do not allow bypassing the above settings". This stops direct pushes; see [Safety](#safety) for what it doesn't stop. The prompt waits for this, checks it, then test-runs Weather once.
+5. Run your first check: start a new Claude Code session in the clone and paste [CHECK_PROMPT.md](starter/CHECK_PROMPT.md). The test run should come back Verified · own rows. Commitments and Inbox tidy show Couldn't check ("no routine named …") until stage 2.
+
+**Stage 2: the Gmail agents, whenever you want them.** It adds to the hub stage 1 builds; setting up without Weather isn't supported yet.
+
+6. Connect Gmail at claude.ai → Settings → Connectors.
+7. Paste the stage 2 prompt from [SETUP_PROMPT.md](starter/SETUP_PROMPT.md). It asks for your Gmail address and the senders Inbox tidy should leave alone, adds the three tables Commitments and Inbox tidy need, creates their routines and test-runs each once.
 
 ## Owned, gated, measured
 
@@ -138,7 +148,7 @@ All three are scheduled: they run while you're away and leave proposals and repo
 |---|---|---|---|
 | **Commitments** | Weekdays 07:20 | Finds promises in your email, both ways ("I'll send it Friday", "refund in 5 days"), tracks them, and closes them when the thread shows they were kept (with the evidence; you can reopen) | The hub. If someone owes you and is late, it proposes a polite nudge; after you approve, it writes a Gmail draft and never sends it |
 | **Inbox tidy** | Sundays 11:00 | Proposes clearing unread newsletters and promotions out of your inbox, in plain English, with the Gmail search to do it yourself | Nothing in Gmail: every Gmail tool that changes mail is removed from its routine. Nothing in the kit carries out a tidy-up for you yet |
-| **Weather** (optional) | 06:30 daily | Today's and tomorrow's forecast where you are, plus trip destinations, with what to wear. Numbers straight from MET Norway (yr.no); clothing from fixed, tested rules | Nothing outside the hub. Its routine has your fork attached; see [Safety](#safety) |
+| **Weather** (stage 1) | 06:30 daily | Today's and tomorrow's forecast where you are, plus trip destinations, with what to wear. Numbers straight from MET Norway (yr.no); clothing from fixed, tested rules | Nothing outside the hub. Its routine has your fork attached; see [Safety](#safety) |
 
 The full build's other agents aren't in the kit.
 
