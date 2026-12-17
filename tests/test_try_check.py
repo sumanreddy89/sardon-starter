@@ -34,6 +34,22 @@ class TryCheck(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         self.assertIn(f"{m[4]} of the {m[1]} runs are Couldn't check, all of them older Weather runs", readme)
 
+    def test_only_marked_wins_count(self):
+        self.assertRegex(self.out, r"(?m)^Used it\s+Inbox tidy\s+2026-12-01\s+\S")
+        self.assertRegex(self.out, r"(?m)^Not marked\s+Weather\s+2026-12-09\s+\S")
+        self.assertIn("1 of 2 wins count.", self.out)
+
+    def test_readme_story_matches_the_output(self):
+        readme = (ROOT / "README.md").read_text()
+        story = readme[readme.index("## In 60 seconds"):readme.index("## The pattern")]
+        self.assertIn('"2 still waiting"', story)
+        self.assertIn('the agent said: Done, "Proposed 1 tidy-up; 2 still waiting."', self.out)
+        self.assertIn("Verified · independent", story)
+        self.assertRegex(self.out, r"(?m)^Verified\s+Inbox tidy\s+2026-12-06\s+independent$")
+        self.assertIn("**Used it**", story)
+        self.assertIn("One counts.", story)
+        self.assertIn("1 of 2 wins count.", self.out)
+
 
 if __name__ == "__main__":
     unittest.main()
