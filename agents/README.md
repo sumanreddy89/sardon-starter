@@ -38,6 +38,6 @@ Result "Failed" and the reason, send a push saying so, and stop.
 |---|---|---|
 | `commitments.md` | Weekdays 07:20 | Creates a reply draft only for a nudge you approved (an instruction, not enforced). Sending, replying and every other Gmail change are on its deny list |
 | `inbox-tidy.md` | Sundays 11:00 | No. Propose-only; every Gmail tool that changes mail is on its deny list. You carry out approved tidy-ups yourself in Gmail |
-| `weather.md` (optional) | 06:30 daily | No. Read-only forecast from MET Norway (yr.no) |
+| `weather.md` (stage 1) | 06:30 daily | No. Read-only forecast from MET Norway (yr.no) |
 
 FPL brief and Subscription watch run in the full build only.

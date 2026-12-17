@@ -1,6 +1,6 @@
 # Starter hub schema
 
-The Notion tables the starter agents (Commitments, Inbox tidy, Weather) need: six always, plus Weather if you choose it. The setup prompt creates them with Notion's `create-database` tool, passing each `CREATE TABLE` below as `schema`, with the hub page as parent. Replace `{{owner.name}}` with the owner's first name before creating.
+The Notion tables the starter agents (Commitments, Inbox tidy, Weather) need. Stage 1 of the setup prompt creates Run log, Facts, Value ledger and Weather; stage 2 adds Proposed actions, Heads-up notes and Commitments. The setup prompt creates them with Notion's `create-database` tool, passing each `CREATE TABLE` below as `schema`, with the hub page as parent. Replace `{{owner.name}}` with the owner's first name before creating.
 
 Every agent name an agent writes must already exist as a select option, so adding a new agent later means adding its name to each `Agent` / `From agent` / `Updated by` list.
 
@@ -99,7 +99,7 @@ CREATE TABLE (
 )
 ```
 
-## Weather (optional)
+## Weather (stage 1)
 Forecast and what to wear, one row per place and day, written by the Weather agent from MET Norway (yr.no).
 
 ```sql
@@ -108,7 +108,7 @@ CREATE TABLE ("Day" TITLE, "Place" RICH_TEXT, "Date" DATE, "Kind" SELECT('Today'
 
 Hours holds one day's hourly numbers as a compact line, for a page that draws an hour-by-hour chart (added 11 Dec 2026). A hub made earlier can add it as a Text column, or do without it.
 
-Create it only if you chose Weather. The other tables already list Weather as an option, so nothing else changes.
+Stage 1 creates it. The other tables already list Weather as an option, so nothing else changes.
 
 ## Feed views
 
