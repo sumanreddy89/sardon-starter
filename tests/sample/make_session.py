@@ -11,6 +11,9 @@ The week, checked at 10 Dec 2026 12:00 Europe/Berlin, holds on purpose:
   morning, as the agent does, so the runs before 9 Dec are Couldn't check.
 - Commitments: no row on 8 Dec (missed); the others are presence only.
 - Inbox tidy: Sunday 6 Dec, "2 still waiting", which the Proposed actions rows agree with.
+- Value ledger: two wins agents logged. The owner marked one "Used it" (it counts); the
+  other is not marked (it doesn't). The check never reads this table; tools/try_check.py
+  prints it as the last step of the story.
 All names, ids and rows are invented.
 """
 import json
@@ -80,6 +83,14 @@ PROPOSED = [
     {"url": "https://www.notion.so/sample-pa-3", "From agent": "Inbox tidy", "Status": "Done", "date:Proposed on:start": "2026-11-29",
      "date:Done on:start": "2026-12-01"},
     {"url": "https://www.notion.so/sample-pa-4", "From agent": "Inbox tidy", "Status": "Proposed", "date:Proposed on:start": "2026-12-06"},
+]
+
+# Wins agents logged (hub/RULES.md: "Leave Used? empty; only I fill it"). Not part of the check's reads.
+VALUE_LEDGER = [
+    {"Win": "Newsletters cleared with the search proposed on 29 Nov", "Kind": "Time saved", "Agent": "Inbox tidy",
+     "date:Date:start": "2026-12-01", "Minutes saved": 5, "Used?": "Used it"},
+    {"Win": "Umbrella flagged for the afternoon of 9 Dec", "Kind": "Time saved", "Agent": "Weather",
+     "date:Date:start": "2026-12-09", "Minutes saved": 5, "Used?": ""},
 ]
 
 

@@ -2,9 +2,22 @@
 
 ![Cover: the word Sardon beside a Home page showing a Needs you row, three ranked items with their buttons, and an agenda with an invite to answer](docs/images/01-cover.png)
 
-*Scheduled Claude agents that run your admin and report to one page.*
+*A pattern for governing personal agents: an agent's "done" is a claim until something that didn't do the work checks it, and a win counts only when you confirm it. Three scheduled Claude agents are the worked example.*
 
 Screenshots are from the full build's [public demo](https://sumanreddy89.github.io/sardon-starter/home/demo.html), with invented data. The kit sets up three agents and the check, and you read results in your Notion hub.
+
+## In 60 seconds
+
+One run from the invented week in [`tests/sample`](tests/sample/make_session.py). All four steps are in what `python3 tools/try_check.py` prints.
+
+1. **The claim.** On Sunday 6 Dec, Inbox tidy logs Result *Done* and the Summary "2 still waiting".
+2. **The evidence.** A script that took no part in the run reads Proposed actions. Exactly two Inbox tidy proposals from before 6 Dec are still open: one still Proposed, one you Approved. Those statuses are your marks, not the agent's.
+3. **The verdict.** Check: **Verified · independent**, beside the agent's own Done. If the counts had disagreed it would say **Not verified** and name the check; if the evidence was missing or rewritten, **Couldn't check**, which never counts as a pass.
+4. **The win.** Agents log what they think helped in the Value ledger. That week it holds two wins: newsletters cleared with a search Inbox tidy proposed, which you marked **Used it**, and an umbrella call from Weather, which you didn't mark. One counts. Until you mark a win, it is one more claim.
+
+That loop is the product. The agents are examples of it.
+
+## The pattern
 
 > **An agent saying "done" is a claim. This kit treats it as one.**
 
@@ -44,23 +57,7 @@ The agent said Done all three times. For a Verified run the checker writes only 
 python3 tools/try_check.py
 ```
 
-It builds the invented week from `tests/sample`, runs the same two steps the real check runs ([`transcript_evidence.py`](tools/transcript_evidence.py), then [`verify_done.py`](tools/verify_done.py)), and prints the three runs above with their reasons, then the count for the week (`--all` prints every run). No Claude account, Notion or Gmail: only Python 3 and git. Right after cloning it takes about a quarter of a second (measured on a clean clone, Python 3.9).
-
-## How it runs and what it can see
-
-- **It runs on your Claude plan.** The agents are scheduled tasks (routines) in Claude's cloud. You need a paid plan that includes them, and their runs count against the same usage limits as your own chats ([What it costs](#what-it-costs)). There's no API key and nothing to host: no server and no database. You do need a GitHub fork of this repo, plus Python 3 and git on your computer for setup and for running the check.
-- **Where your data goes.**
-  - What an agent reads goes to Anthropic to run the model: your email for Commitments and Inbox tidy, and your hub for all three.
-  - Results go to your Notion hub, as push notifications to you, and, for a nudge you approve, as an unsent Gmail draft.
-  - There is no Sardon server, and nothing goes to the kit's author.
-  - Weather sends MET Norway (api.met.no) map coordinates, never a place name. For a city not in the kit's built-in list of 80, it first sends the city name to a place-name lookup (Open-Meteo).
-  - Full table: [THREAT_MODEL.md](THREAT_MODEL.md#where-your-data-goes).
-- **What it can reach.**
-  - **Connectors:** each routine gets only the connectors setup gives it: Notion and Gmail for Commitments and Inbox tidy, Notion only for Weather. Setup then shows you what each routine actually got.
-  - **Deny lists:** every agent's deny list removes Notion's delete and move. The two Gmail agents' lists also remove Gmail's send, reply, forward, trash and label tools. Commitments keeps create-draft, for nudges you approve. The deny list is what's enforced; a routine's *allowed* tool list limits nothing.
-  - **Approvals:** agents read your email and write to the hub without asking. Anything else is proposed in the hub and waits for you. That wait is an instruction to the model, not a technical block.
-  - **The check:** a script that took no part in the run checks each agent against a fixed list of facts. In this kit you run it by hand (see below).
-  - The Notion connector can still reach your whole workspace. See [Safety](#safety).
+It builds the invented week from `tests/sample`, runs the same two steps the real check runs ([`transcript_evidence.py`](tools/transcript_evidence.py), then [`verify_done.py`](tools/verify_done.py)), and prints the three runs above with what each agent said and the reason that decided it, the count for the week, and the week's two invented wins with the one that counts (`--all` prints every run). No Claude account, Notion or Gmail: only Python 3 and git. Right after cloning it takes about a quarter of a second (measured on a clean clone, Python 3.9).
 
 ## How the check runs
 
@@ -76,22 +73,6 @@ What each agent is checked on:
 | **Inbox tidy** | "N still waiting" matches its proposals that are still open (not declined, expired or done); no proposal you approved a week or more ago is still undone | Independent (your approvals) |
 | **Commitments** | Only that it ran and logged a row. No content check yet: a promise it wrongly leaves open is not caught (see below) | Presence only |
 | **Weather** | A row for today and tomorrow, written by this run; every temperature in its log line appears in those rows | Own rows only |
-
-## What Verified does not mean
-
-Verified does not mean independently confirmed against the outside world. The check reads your hub and the platform; it never reads your email, the live forecast, or what was sent. So these all pass:
-
-- a wrong forecast, copied faithfully into the hub;
-- a promise the agent misread, recorded consistently;
-- an email that was wrong or never needed.
-
-That's a choice, not an oversight: the check runs with as little access as possible, and giving it Gmail or the web would make it one more agent to trust.
-
-Only the newest Weather run can be checked. Each run updates the next day's Weather row in place, so earlier runs show **Couldn't check** ("rewritten after this run"). That's expected, and it never turns into Not verified.
-
-To keep the gap visible, the full build keeps a miss log: every failure found by the owner or by Claude, and whether the check caught it. **In the 28 days to 11 Dec 2026, 6 failures were found and the check caught 3.** Of the 3 it missed, one was outside the hub (a page whose picture contradicted the forecast), one was an agent with no checks (Commitments), and one was caught only when old runs were replayed, because the evidence it needed was added later that day. The miss rate is reported in the full build's weekly review.
-
-The check has also failed itself. On its first scheduled morning it crashed on a formatting quirk in Notion's replies and graded nothing; it was fixed the same day, and one broken check now gives "Couldn't check" for that check only instead of stopping the run.
 
 ## What it looks like
 
@@ -119,7 +100,9 @@ Not sure yet? Download `home/demo.html` and open it in a browser. It's the full 
 - Notion and Gmail connected at claude.ai → Settings → Connectors.
 - A GitHub fork of this repo, with the Claude GitHub app allowed to read it.
 - Python 3 and git on your computer (setup runs the kit's tests).
-- About 30 minutes, if nothing goes wrong. Not yet tested by anyone outside.
+- Time: not yet measured. Nobody has run setup end to end on a second account, so there is no honest figure yet.
+
+Before you connect Gmail, read [where your data goes and what it can reach](#how-it-runs-and-what-it-can-see) and [what the gate does not stop](#what-the-gate-does-not-stop). Both are further down so the setup path stays short, not because they matter less.
 
 ### Set it up
 
@@ -164,6 +147,38 @@ The full build's other agents aren't in the kit.
 - **A paid Claude plan that includes scheduled tasks (routines).** Free plans don't run scheduled agents.
 - **Agent runs count against the same usage limits as your own chats.** The full build hit its weekly limit once while being developed, and runs that hit the limit fail. The kit is designed to be much lighter.
 - **Measured run time and confirmed wins, per agent: [COSTS.md](COSTS.md)**, from one week of the full build, bad numbers included. The kit's three agents (all Sonnet) made 11 runs and used about 6 minutes in that week. There's no euro figure yet: plan usage is reported as a share of a weekly limit, and that share wasn't captured. It has not yet been tested by anyone outside.
+
+## How it runs and what it can see
+
+- **It runs on your Claude plan.** The agents are scheduled tasks (routines) in Claude's cloud. You need a paid plan that includes them, and their runs count against the same usage limits as your own chats ([What it costs](#what-it-costs)). There's no API key and nothing to host: no server and no database. You do need a GitHub fork of this repo, plus Python 3 and git on your computer for setup and for running the check.
+- **Where your data goes.**
+  - What an agent reads goes to Anthropic to run the model: your email for Commitments and Inbox tidy, and your hub for all three.
+  - Results go to your Notion hub, as push notifications to you, and, for a nudge you approve, as an unsent Gmail draft.
+  - There is no Sardon server, and nothing goes to the kit's author.
+  - Weather sends MET Norway (api.met.no) map coordinates, never a place name. For a city not in the kit's built-in list of 80, it first sends the city name to a place-name lookup (Open-Meteo).
+  - Full table: [THREAT_MODEL.md](THREAT_MODEL.md#where-your-data-goes).
+- **What it can reach.**
+  - **Connectors:** each routine gets only the connectors setup gives it: Notion and Gmail for Commitments and Inbox tidy, Notion only for Weather. Setup then shows you what each routine actually got.
+  - **Deny lists:** every agent's deny list removes Notion's delete and move. The two Gmail agents' lists also remove Gmail's send, reply, forward, trash and label tools. Commitments keeps create-draft, for nudges you approve. The deny list is what's enforced; a routine's *allowed* tool list limits nothing.
+  - **Approvals:** agents read your email and write to the hub without asking. Anything else is proposed in the hub and waits for you. That wait is an instruction to the model, not a technical block.
+  - **The check:** a script that took no part in the run checks each agent against a fixed list of facts. In this kit you run it by hand (see below).
+  - The Notion connector can still reach your whole workspace. See [Safety](#safety).
+
+## What Verified does not mean
+
+Verified does not mean independently confirmed against the outside world. The check reads your hub and the platform; it never reads your email, the live forecast, or what was sent. So these all pass:
+
+- a wrong forecast, copied faithfully into the hub;
+- a promise the agent misread, recorded consistently;
+- an email that was wrong or never needed.
+
+That's a choice, not an oversight: the check runs with as little access as possible, and giving it Gmail or the web would make it one more agent to trust.
+
+Only the newest Weather run can be checked. Each run updates the next day's Weather row in place, so earlier runs show **Couldn't check** ("rewritten after this run"). That's expected, and it never turns into Not verified.
+
+To keep the gap visible, the full build keeps a miss log: every failure found by the owner or by Claude, and whether the check caught it. **In the 28 days to 11 Dec 2026, 6 failures were found and the check caught 3.** Of the 3 it missed, one was outside the hub (a page whose picture contradicted the forecast), one was an agent with no checks (Commitments), and one was caught only when old runs were replayed, because the evidence it needed was added later that day. The miss rate is reported in the full build's weekly review.
+
+The check has also failed itself. On its first scheduled morning it crashed on a formatting quirk in Notion's replies and graded nothing; it was fixed the same day, and one broken check now gives "Couldn't check" for that check only instead of stopping the run.
 
 ## Safety
 
