@@ -186,7 +186,7 @@ That's a choice, not an oversight: the check runs with as little access as possi
 
 Only the newest Weather run can be checked. Each run updates the next day's Weather row in place, so earlier runs show **Couldn't check** ("rewritten after this run"). That's expected, and it never turns into Not verified.
 
-To keep the gap visible, the full build keeps a miss log: every failure found by the owner or by Claude, and whether the check caught it. **In the 28 days to 11 Dec 2026, 6 failures were found and the check caught 3.** Of the 3 it missed, one was outside the hub (a page whose picture contradicted the forecast), one was an agent with no checks (Commitments), and one was caught only when old runs were replayed, because the evidence it needed was added later that day. The miss rate is reported in the full build's weekly review.
+To keep the gap visible, the full build keeps a miss log: every failure found by the owner or by Claude, and whether the check caught it. **A replay and review of its runs from 27 Nov to 10 Dec 2026 found 6 failures; the check would have caught 3.** Of the other 3, one was outside the hub (a page whose picture contradicted the forecast), one was an agent with no checks (Commitments), and one was flagged in the replay only because the evidence it needed was added later that day, so the check couldn't have caught it at the time. The miss rate is reported in the full build's weekly review.
 
 The check has also failed itself. On its first scheduled morning it crashed on a formatting quirk in Notion's replies and graded nothing; it was fixed the same day, and one broken check now gives "Couldn't check" for that check only instead of stopping the run.
 
